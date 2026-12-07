@@ -1,0 +1,108 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Ban_ve_xem_phim.Views.TicketsView">
+    <Grid>
+        <StackPanel Spacing="20">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Quản lý vé" Classes="h1"/>
+                    <TextBlock Text="Tra cứu, in lại và hoàn vé" Classes="muted"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                    <Button Content="Quét mã vé"/>
+                    <Button Content="Xuất Excel"/>
+                </StackPanel>
+            </Grid>
+            <Grid ColumnDefinitions="*,16,340">
+                <Border Classes="card" Padding="0" VerticalAlignment="Top">
+                    <StackPanel>
+                        <Grid ColumnDefinitions="2*,10,*,10,*,10,*,10,*" Margin="16">
+                            <TextBox x:Name="Search" PlaceholderText="Tìm kiếm..."/>
+                            <ComboBox Grid.Column="2" x:Name="FStatus" PlaceholderText="Trạng thái"/>
+                            <ComboBox Grid.Column="4" x:Name="FDate" PlaceholderText="Ngày"/>
+                            <ComboBox Grid.Column="6" x:Name="FChannel" PlaceholderText="Kênh bán"/>
+                            <ComboBox Grid.Column="8" x:Name="FMovie" PlaceholderText="Phim"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="*,2.6*,*,2*,1.2*,*,1.6*" Margin="16,8">
+                            <TextBlock Text="Mã vé" Classes="caption"/><TextBlock Grid.Column="1" Text="Phim / Suất" Classes="caption"/>
+                            <TextBlock Grid.Column="2" Text="Ghế" Classes="caption"/><TextBlock Grid.Column="3" Text="Khách hàng" Classes="caption"/>
+                            <TextBlock Grid.Column="4" Text="Giá" Classes="caption"/><TextBlock Grid.Column="5" Text="Kênh" Classes="caption"/>
+                            <TextBlock Grid.Column="6" Text="Trạng thái" Classes="caption"/>
+                        </Grid>
+                        <ListBox x:Name="Rows">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="*,2.6*,*,2*,1.2*,*,1.6*">
+                                        <TextBlock Text="{Binding Code}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        <StackPanel Grid.Column="1"><TextBlock Text="{Binding Movie}" FontWeight="Medium"/><TextBlock Text="{Binding Show}" Classes="caption"/></StackPanel>
+                                        <TextBlock Grid.Column="2" Text="{Binding Seats}" VerticalAlignment="Center"/>
+                                        <StackPanel Grid.Column="3"><TextBlock Text="{Binding Customer}"/><TextBlock Text="{Binding Phone}" Classes="caption"/></StackPanel>
+                                        <TextBlock Grid.Column="4" Text="{Binding Price}" Classes="money" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="5" Text="{Binding Channel}" VerticalAlignment="Center"/>
+                                        <Border Grid.Column="6" Classes="badge" Background="{Binding Bg}"><TextBlock Text="{Binding Status}" FontSize="12" Foreground="{Binding Fg}"/></Border>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Padding="16,12">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock x:Name="PageInfo" Classes="muted" VerticalAlignment="Center"/>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                                    <Button Content="1" Classes="tab sm active" Padding="0" Width="34"/>
+                                    <Button Content="2" Classes="tab sm" Padding="0" Width="34"/>
+                                    <Button Content="3" Classes="tab sm" Padding="0" Width="34"/>
+                                    <TextBlock Text="..." VerticalAlignment="Center" Classes="muted"/>
+                                    <Button Content="16" Classes="tab sm" Padding="0" Width="34"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Classes="card" VerticalAlignment="Top">
+                    <StackPanel x:Name="Detail" Spacing="14">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Classes="h3" x:Name="DTitle"/>
+                            <Border Grid.Column="1" x:Name="DBadge" Classes="badge"><TextBlock x:Name="DStatus" FontSize="12"/></Border>
+                        </Grid>
+                        <Border Background="White" Width="140" Height="140" CornerRadius="10" HorizontalAlignment="Center">
+                            <TextBlock Text="Mã QR" Foreground="#070B16" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Spacing="2">
+                            <TextBlock x:Name="DMovie" Classes="h4"/>
+                            <TextBlock x:Name="DShow" Classes="caption"/>
+                            <TextBlock x:Name="DSeats" Classes="muted"/>
+                            <TextBlock x:Name="DQty" Classes="caption"/>
+                        </StackPanel>
+                        <Border Classes="divider"/>
+                        <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Khách hàng" Classes="muted"/><TextBlock Grid.Column="1" x:Name="DCustomer"/></Grid>
+                        <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Kênh bán" Classes="muted"/><TextBlock Grid.Column="1" x:Name="DChannel"/></Grid>
+                        <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Thanh toán" Classes="muted"/><TextBlock Grid.Column="1" Text="Tiền mặt"/></Grid>
+                        <Border Classes="divider"/>
+                        <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Tổng tiền" Classes="h4"/><TextBlock Grid.Column="1" x:Name="DTotal" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}"/></Grid>
+                        <Grid ColumnDefinitions="*,10,*">
+                            <Button x:Name="BtnReprint" Content="In lại vé" HorizontalAlignment="Stretch"/>
+                            <Button Grid.Column="2" x:Name="BtnRefund" Content="Hoàn vé" Classes="danger" HorizontalAlignment="Stretch"/>
+                        </Grid>
+                        <TextBlock x:Name="DMsg" Classes="caption" Foreground="{DynamicResource SuccessBrush}" IsVisible="False"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+
+        <!-- Modal xác nhận -->
+        <Border x:Name="Overlay" Background="#B0070B16" IsVisible="False">
+            <Border Classes="card" Width="420" Padding="24" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,120,0,0">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Name="ModalTitle" Classes="h3"/>
+                    <TextBlock Text="Thao tác không thể hoàn tác." Classes="muted"/>
+                    <TextBlock Text="Khách sẽ được hoàn tiền trong 3-5 ngày." Classes="caption"/>
+                    <Grid ColumnDefinitions="*,10,*" Margin="0,8,0,0">
+                        <Button x:Name="ModalBack" Content="Quay lại" HorizontalAlignment="Stretch"/>
+                        <Button Grid.Column="2" x:Name="ModalOk" Content="Hủy vé" Classes="danger" HorizontalAlignment="Stretch"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Border>
+    </Grid>
+</UserControl>

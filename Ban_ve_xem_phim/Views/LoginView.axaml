@@ -1,0 +1,112 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Ban_ve_xem_phim.Views.LoginView">
+    <Grid ColumnDefinitions="*,*">
+        <!-- Hero -->
+        <Border Background="{DynamicResource SidebarBrush}" Padding="56">
+            <Grid RowDefinitions="Auto,*,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Border Width="36" Height="36" CornerRadius="8" Background="{DynamicResource PrimaryBrush}">
+                        <TextBlock Text="C" FontWeight="Bold" FontSize="20" Foreground="#070B16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="CineTix" Classes="h2" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Border Grid.Row="1" Classes="poster" Margin="0,40" HorizontalAlignment="Center" Width="280" Height="400" ClipToBounds="True">
+                    <Image Source="avares://Ban_ve_xem_phim/Assets/Posters/dune2.jpg" Stretch="UniformToFill"/>
+                </Border>
+                <StackPanel Grid.Row="2" Spacing="12">
+                    <TextBlock FontSize="40" FontWeight="Bold" TextWrapping="Wrap" Text="Bán vé nhanh, phục vụ khách tận tâm."/>
+                    <TextBlock Classes="muted" FontSize="15" TextWrapping="Wrap" Text="Quản lý phim, suất chiếu, ghế ngồi và doanh thu trên một nền tảng."/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Form -->
+        <ScrollViewer Grid.Column="1">
+            <Border Padding="80,48" VerticalAlignment="Center">
+                <StackPanel Spacing="20" MaxWidth="440">
+                    <Border Background="{DynamicResource Surface2Brush}" CornerRadius="10" Padding="4" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1">
+                        <UniformGrid Columns="2">
+                            <Button x:Name="TabLogin" Content="Đăng nhập" Classes="tab active" HorizontalAlignment="Stretch" CornerRadius="8"/>
+                            <Button x:Name="TabRegister" Content="Đăng ký" Classes="tab" HorizontalAlignment="Stretch" CornerRadius="8"/>
+                        </UniformGrid>
+                    </Border>
+
+                    <!-- Đăng nhập -->
+                    <StackPanel x:Name="LoginPanel" Spacing="16">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Chào mừng quay lại" Classes="h1"/>
+                            <TextBlock Text="Đăng nhập để tiếp tục làm việc." Classes="muted"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Email hoặc số điện thoại *" Classes="label"/>
+                            <TextBox x:Name="LoginUser" PlaceholderText="email@cinetix.vn"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Mật khẩu *" Classes="label"/>
+                            <TextBox x:Name="LoginPass" PasswordChar="•" PlaceholderText="Nhập mật khẩu"/>
+                        </StackPanel>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <CheckBox Content="Ghi nhớ đăng nhập" IsChecked="True"/>
+                            <Button Grid.Column="1" Content="Quên mật khẩu?" Classes="link"/>
+                        </Grid>
+                        <TextBlock x:Name="LoginError" Classes="error" IsVisible="False"/>
+                        <Button x:Name="BtnLogin" Content="Đăng nhập" Classes="primary lg" HorizontalAlignment="Stretch"/>
+                        <Grid ColumnDefinitions="*,Auto,*">
+                            <Border Classes="divider" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="hoặc" Classes="caption" Margin="12,0"/>
+                            <Border Grid.Column="2" Classes="divider" VerticalAlignment="Center"/>
+                        </Grid>
+                        <Button x:Name="BtnGoogle" Content="Tiếp tục với Google" Classes="lg" HorizontalAlignment="Stretch"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
+                            <TextBlock Text="Chưa có tài khoản?" Classes="muted"/>
+                            <Button x:Name="BtnToRegister" Content="Đăng ký ngay" Classes="link"/>
+                        </StackPanel>
+                        <TextBlock Text="Tài khoản nhân viên do quản trị viên cấp." Classes="caption" HorizontalAlignment="Center"/>
+
+                        <Border Classes="card" Padding="12">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="Truy cập nhanh (demo)" Classes="caption"/>
+                                <UniformGrid Columns="3">
+                                    <Button x:Name="DemoGuest" Content="Khách" Classes="sm" Margin="0,0,6,0" HorizontalAlignment="Stretch"/>
+                                    <Button x:Name="DemoStaff" Content="Nhân viên" Classes="sm" Margin="0,0,6,0" HorizontalAlignment="Stretch"/>
+                                    <Button x:Name="DemoAdmin" Content="Quản trị viên" Classes="sm" HorizontalAlignment="Stretch"/>
+                                </UniformGrid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Đăng ký -->
+                    <StackPanel x:Name="RegisterPanel" Spacing="14" IsVisible="False">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Tạo tài khoản khách hàng" Classes="h1"/>
+                            <TextBlock Text="Tích điểm và đặt vé nhanh hơn." Classes="muted"/>
+                        </StackPanel>
+                        <StackPanel><TextBlock Text="Họ và tên *" Classes="label"/><TextBox x:Name="RegName" PlaceholderText="Nguyễn Văn A"/></StackPanel>
+                        <Grid ColumnDefinitions="*,12,*">
+                            <StackPanel><TextBlock Text="Số điện thoại *" Classes="label"/><TextBox x:Name="RegPhone" PlaceholderText="09xx xxx xxx"/></StackPanel>
+                            <StackPanel Grid.Column="2"><TextBlock Text="Ngày sinh" Classes="label"/><CalendarDatePicker HorizontalAlignment="Stretch" Height="40"/></StackPanel>
+                        </Grid>
+                        <StackPanel>
+                            <TextBlock Text="Email *" Classes="label"/>
+                            <TextBox x:Name="RegEmail" PlaceholderText="ten@gmail.com"/>
+                            <TextBlock x:Name="RegEmailError" Classes="error" IsVisible="False" Text="Email chưa đúng định dạng, ví dụ: ten@gmail.com."/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Mật khẩu *" Classes="label"/>
+                            <TextBox x:Name="RegPass" PasswordChar="•" PlaceholderText="Tối thiểu 8 ký tự"/>
+                            <TextBlock x:Name="RegPassError" Classes="error" IsVisible="False" Text="Mật khẩu tối thiểu 8 ký tự."/>
+                        </StackPanel>
+                        <CheckBox x:Name="RegAgree" Content="Tôi đồng ý với Điều khoản và Chính sách bảo mật"/>
+                        <TextBlock x:Name="RegError" Classes="error" IsVisible="False"/>
+                        <Button x:Name="BtnRegister" Content="Đăng ký" Classes="primary lg" HorizontalAlignment="Stretch"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
+                            <TextBlock Text="Đã có tài khoản?" Classes="muted"/>
+                            <Button x:Name="BtnToLogin" Content="Đăng nhập" Classes="link"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

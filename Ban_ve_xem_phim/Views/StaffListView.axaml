@@ -1,0 +1,63 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Ban_ve_xem_phim.Views.StaffListView">
+    <StackPanel Spacing="20">
+        <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="4">
+                <TextBlock Text="Quản lý nhân viên" Classes="h1"/>
+                <TextBlock x:Name="CountText" Classes="muted"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <Button Content="Xuất danh sách"/>
+                <Button x:Name="BtnCreate" Content="+ Tạo tài khoản nhân viên" Classes="primary"/>
+            </StackPanel>
+        </Grid>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button x:Name="TAll" Content="Tất cả (18)" Classes="tab active"/>
+            <Button x:Name="TManager" Content="Quản lý (2)" Classes="tab"/>
+            <Button x:Name="TCashier" Content="Thu ngân (10)" Classes="tab"/>
+            <Button x:Name="TGate" Content="Soát vé (6)" Classes="tab"/>
+        </StackPanel>
+        <Border Classes="card" Padding="0">
+            <StackPanel>
+                <Grid ColumnDefinitions="2*,12,*,12,*,12,*" Margin="16">
+                    <TextBox x:Name="Search" PlaceholderText="Tìm kiếm..."/>
+                    <ComboBox Grid.Column="2" x:Name="FRole" PlaceholderText="Vai trò"/>
+                    <ComboBox Grid.Column="4" x:Name="FStatus" PlaceholderText="Trạng thái"/>
+                    <ComboBox Grid.Column="6" x:Name="FShift" PlaceholderText="Ca làm"/>
+                </Grid>
+                <Grid ColumnDefinitions="3*,*,*,1.4*,1.4*,*,100" Margin="16,8">
+                    <TextBlock Text="Nhân viên" Classes="caption"/><TextBlock Grid.Column="1" Text="Mã NV" Classes="caption"/>
+                    <TextBlock Grid.Column="2" Text="Vai trò" Classes="caption"/><TextBlock Grid.Column="3" Text="Ca làm" Classes="caption"/>
+                    <TextBlock Grid.Column="4" Text="Số điện thoại" Classes="caption"/><TextBlock Grid.Column="5" Text="Trạng thái" Classes="caption"/>
+                </Grid>
+                <ListBox x:Name="Rows">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="3*,*,*,1.4*,1.4*,*,100">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <Border Width="36" Height="36" CornerRadius="18" Background="{DynamicResource PrimarySoftBrush}">
+                                        <TextBlock Text="{Binding Initial}" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Name}" FontWeight="Medium"/>
+                                        <TextBlock Text="{Binding Email}" Classes="caption"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                <TextBlock Grid.Column="1" Text="{Binding Code}" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="2" Text="{Binding Role}" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="3" Text="{Binding Shift}" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="4" Text="{Binding Phone}" VerticalAlignment="Center"/>
+                                <Border Grid.Column="5" Classes="badge" Background="{Binding Bg}"><TextBlock Text="{Binding Status}" FontSize="12" Foreground="{Binding Fg}"/></Border>
+                                <Button Grid.Column="6" x:Name="RowToggle" Content="Khóa / Mở" Classes="ghost sm" HorizontalAlignment="Right"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Padding="16,12">
+                    <TextBlock x:Name="PageInfo" Classes="muted"/>
+                </Border>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

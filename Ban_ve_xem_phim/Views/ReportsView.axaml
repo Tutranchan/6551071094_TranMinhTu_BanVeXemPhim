@@ -1,0 +1,110 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Ban_ve_xem_phim.Views.ReportsView">
+    <StackPanel Spacing="20">
+        <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="4">
+                <TextBlock Text="Báo cáo" Classes="h1"/>
+                <TextBlock Text="Phân tích doanh thu và hiệu quả kinh doanh" Classes="muted"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <Button Content="Xuất Excel"/>
+                <Button Content="Xuất PDF"/>
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button x:Name="T0" Content="Doanh thu" Classes="tab active"/>
+            <Button x:Name="T1" Content="Vé bán" Classes="tab"/>
+            <Button x:Name="T2" Content="Phim" Classes="tab"/>
+            <Button x:Name="T3" Content="Nhân viên" Classes="tab"/>
+            <Button x:Name="T4" Content="Khuyến mãi" Classes="tab"/>
+        </StackPanel>
+
+        <Border Classes="card" Padding="12">
+            <Grid ColumnDefinitions="Auto,*,220,12,200">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <Button x:Name="R0" Content="7 ngày" Classes="tab sm"/>
+                    <Button x:Name="R1" Content="30 ngày" Classes="tab sm active"/>
+                    <Button x:Name="R2" Content="Quý này" Classes="tab sm"/>
+                    <Button x:Name="R3" Content="Tùy chọn" Classes="tab sm"/>
+                </StackPanel>
+                <TextBlock Grid.Column="2" Text="01/11 - 30/11/2026" Classes="muted" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                <ComboBox Grid.Column="4" x:Name="FRoom"/>
+            </Grid>
+        </Border>
+
+        <UniformGrid Rows="1">
+            <Border Classes="card" Margin="0,0,16,0"><StackPanel Spacing="6"><TextBlock Text="Tổng doanh thu" Classes="muted"/><TextBlock Text="1.286.500.000đ" FontSize="24" FontWeight="Bold"/><TextBlock Text="+14% so với kỳ trước" FontSize="12" Foreground="{DynamicResource SuccessBrush}"/></StackPanel></Border>
+            <Border Classes="card" Margin="0,0,16,0"><StackPanel Spacing="6"><TextBlock Text="Tổng vé bán" Classes="muted"/><TextBlock Text="15.420" FontSize="24" FontWeight="Bold"/><TextBlock Text="+9% so với kỳ trước" FontSize="12" Foreground="{DynamicResource SuccessBrush}"/></StackPanel></Border>
+            <Border Classes="card" Margin="0,0,16,0"><StackPanel Spacing="6"><TextBlock Text="Doanh thu bắp nước" Classes="muted"/><TextBlock Text="214.800.000đ" FontSize="24" FontWeight="Bold"/><TextBlock Text="+6% so với kỳ trước" FontSize="12" Foreground="{DynamicResource SuccessBrush}"/></StackPanel></Border>
+            <Border Classes="card"><StackPanel Spacing="6"><TextBlock Text="Giá trị đơn TB" Classes="muted"/><TextBlock Text="83.400đ" FontSize="24" FontWeight="Bold"/><TextBlock Text="-2% so với kỳ trước" FontSize="12" Foreground="{DynamicResource ErrorBrush}"/></StackPanel></Border>
+        </UniformGrid>
+
+        <Grid ColumnDefinitions="2*,16,*">
+            <Border Classes="card">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Doanh thu theo ngày" Classes="h3"/>
+                    <ItemsControl x:Name="Daily" Height="220">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel VerticalAlignment="Bottom" Spacing="6">
+                                    <Border Height="{Binding Height}" Width="12" CornerRadius="4,4,0,0" Background="{DynamicResource PrimaryBrush}"/>
+                                    <TextBlock Text="{Binding Label}" FontSize="11" HorizontalAlignment="Center" Classes="muted" MinHeight="14"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Classes="card">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="Kênh bán vé" Classes="h3"/>
+                    <TextBlock Text="15.420" FontSize="28" FontWeight="Bold"/>
+                    <Grid ColumnDefinitions="58*,4,42*" Height="14">
+                        <Border Background="{DynamicResource PrimaryBrush}" CornerRadius="7,0,0,7"/>
+                        <Border Grid.Column="2" Background="{DynamicResource InfoBrush}" CornerRadius="0,7,7,0"/>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="8"><Border Width="10" Height="10" CornerRadius="5" Background="{DynamicResource PrimaryBrush}" VerticalAlignment="Center"/><TextBlock Text="Online 58%"/></StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8"><Border Width="10" Height="10" CornerRadius="5" Background="{DynamicResource InfoBrush}" VerticalAlignment="Center"/><TextBlock Text="Tại quầy 42%"/></StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Grid ColumnDefinitions="*,16,*">
+            <Border Classes="card">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Doanh thu theo phim (triệu đồng)" Classes="h3"/>
+                    <ItemsControl x:Name="MovieBars" Height="230">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel VerticalAlignment="Bottom" Spacing="6">
+                                    <TextBlock Text="{Binding Tip}" FontSize="11" HorizontalAlignment="Center" Classes="muted"/>
+                                    <Border Height="{Binding Height}" Width="34" CornerRadius="6,6,0,0" Background="{DynamicResource InfoBrush}"/>
+                                    <TextBlock Text="{Binding Label}" FontSize="12" HorizontalAlignment="Center" Classes="muted"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Classes="card">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Xếp hạng nhân viên" Classes="h3"/>
+                    <ItemsControl x:Name="Ranking">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Spacing="4" Margin="0,0,0,10">
+                                    <Grid ColumnDefinitions="*,Auto"><TextBlock Text="{Binding Name}" FontWeight="Medium"/><TextBlock Grid.Column="1" Text="{Binding Value}" Classes="muted"/></Grid>
+                                    <ProgressBar Value="{Binding Ratio}" Maximum="1" Height="6" Foreground="{DynamicResource PrimaryBrush}" Background="{DynamicResource Surface3Brush}" CornerRadius="3"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,96 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Ban_ve_xem_phim.Views.CreateStaffView">
+    <StackPanel Spacing="20">
+        <StackPanel Spacing="4">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <Button x:Name="BtnCrumb" Content="Nhân viên" Classes="link"/>
+                <TextBlock Text="/  Tạo tài khoản mới" Classes="muted"/>
+            </StackPanel>
+            <TextBlock Text="Tạo tài khoản nhân viên" Classes="h1"/>
+            <TextBlock Text="Chỉ quản trị viên mới có quyền tạo tài khoản nhân viên." Classes="muted"/>
+        </StackPanel>
+
+        <Grid ColumnDefinitions="2*,16,*">
+            <StackPanel Spacing="16">
+                <Border Classes="card">
+                    <StackPanel Spacing="14">
+                        <TextBlock Text="Thông tin cá nhân" Classes="h3"/>
+                        <Grid ColumnDefinitions="96,16,*">
+                            <Border Classes="poster" Width="96" Height="96" CornerRadius="48" VerticalAlignment="Top">
+                                <Button Content="Tải ảnh" Classes="ghost sm" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Grid.Column="2" Spacing="14">
+                                <Grid ColumnDefinitions="*,12,*">
+                                    <StackPanel><TextBlock Text="Họ và tên *" Classes="label"/><TextBox x:Name="FName" PlaceholderText="Nguyễn Văn B"/><TextBlock x:Name="NameErr" Classes="error" IsVisible="False" Text="Vui lòng nhập họ tên."/></StackPanel>
+                                    <StackPanel Grid.Column="2"><TextBlock Text="Mã nhân viên" Classes="label"/><TextBox x:Name="FCode" IsEnabled="False" Text="NV019 (tự sinh)"/></StackPanel>
+                                </Grid>
+                                <Grid ColumnDefinitions="*,12,*">
+                                    <StackPanel><TextBlock Text="Ngày sinh" Classes="label"/><CalendarDatePicker HorizontalAlignment="Stretch" Height="40"/></StackPanel>
+                                    <StackPanel Grid.Column="2"><TextBlock Text="Giới tính" Classes="label"/>
+                                        <StackPanel Orientation="Horizontal" Spacing="12" Height="40">
+                                            <RadioButton Content="Nam" GroupName="g" IsChecked="True"/><RadioButton Content="Nữ" GroupName="g"/><RadioButton Content="Khác" GroupName="g"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+                        <Grid ColumnDefinitions="*,12,*">
+                            <StackPanel><TextBlock Text="Số điện thoại *" Classes="label"/><TextBox x:Name="FPhone" PlaceholderText="09xx xxx xxx"/><TextBlock x:Name="PhoneErr" Classes="error" IsVisible="False" Text="Số điện thoại không hợp lệ."/></StackPanel>
+                            <StackPanel Grid.Column="2"><TextBlock Text="Email *" Classes="label"/><TextBox x:Name="FEmail" PlaceholderText="nhanvien@cinetix.vn"/><TextBlock x:Name="EmailErr" Classes="error" IsVisible="False" Text="Email chưa đúng định dạng, ví dụ: ten@cinetix.vn."/></StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="card">
+                    <StackPanel Spacing="14">
+                        <TextBlock Text="Thông tin tài khoản" Classes="h3"/>
+                        <Grid ColumnDefinitions="*,12,*">
+                            <StackPanel><TextBlock Text="Tên đăng nhập *" Classes="label"/><TextBox x:Name="FUser" PlaceholderText="nvb.nguyen"/><TextBlock x:Name="UserErr" Classes="error" IsVisible="False" Text="Vui lòng nhập tên đăng nhập."/></StackPanel>
+                            <StackPanel Grid.Column="2"><TextBlock Text="Vai trò *" Classes="label"/><ComboBox x:Name="FRole"/></StackPanel>
+                        </Grid>
+                        <StackPanel>
+                            <TextBlock Text="Mật khẩu tạm thời *" Classes="label"/>
+                            <Grid ColumnDefinitions="*,8,Auto"><TextBox x:Name="FPass" PasswordChar="•" Text="Cine@2026"/><Button Grid.Column="2" x:Name="BtnGen" Content="Tạo"/></Grid>
+                            <TextBlock x:Name="PassErr" Classes="error" IsVisible="False" Text="Mật khẩu tối thiểu 8 ký tự."/>
+                        </StackPanel>
+                        <StackPanel><TextBlock Text="Ca làm việc" Classes="label"/><ComboBox x:Name="FShift"/></StackPanel>
+                        <CheckBox Content="Yêu cầu đổi mật khẩu ở lần đăng nhập đầu tiên" IsChecked="True"/>
+                        <CheckBox Content="Gửi thông tin đăng nhập qua email" IsChecked="True"/>
+                        <CheckBox Content="Kích hoạt tài khoản ngay" IsChecked="True"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Spacing="16">
+                <Border Classes="card">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Phân quyền" Classes="h3"/>
+                        <TextBlock Text="Mặc định theo vai trò, có thể tùy chỉnh." Classes="caption"/>
+                        <CheckBox x:Name="P0" Content="Bán vé tại quầy"/>
+                        <CheckBox x:Name="P1" Content="Xem suất chiếu"/>
+                        <CheckBox x:Name="P2" Content="Quản lý vé, hoàn vé"/>
+                        <CheckBox x:Name="P3" Content="Xem khách hàng"/>
+                        <CheckBox x:Name="P4" Content="Quản lý khuyến mãi"/>
+                        <CheckBox x:Name="P5" Content="Quản lý phim"/>
+                        <CheckBox x:Name="P6" Content="Quản lý phòng chiếu"/>
+                        <CheckBox x:Name="P7" Content="Xem báo cáo"/>
+                        <CheckBox x:Name="P8" Content="Quản lý nhân viên"/>
+                    </StackPanel>
+                </Border>
+                <Border Classes="card" Background="{DynamicResource PrimarySoftBrush}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Lưu ý" Classes="h4" Foreground="{DynamicResource PrimaryBrush}"/>
+                        <TextBlock Text="• Mật khẩu tạm có hiệu lực 24 giờ." TextWrapping="Wrap"/>
+                        <TextBlock Text="• Mỗi nhân viên dùng một tài khoản riêng." TextWrapping="Wrap"/>
+                        <TextBlock Text="• Mọi thay đổi quyền đều được ghi nhật ký." TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+                <Grid ColumnDefinitions="*,10,*">
+                    <Button x:Name="BtnCancel" Content="Hủy" HorizontalAlignment="Stretch"/>
+                    <Button Grid.Column="2" x:Name="BtnSave" Content="Tạo tài khoản" Classes="primary" HorizontalAlignment="Stretch"/>
+                </Grid>
+            </StackPanel>
+        </Grid>
+    </StackPanel>
+</UserControl>

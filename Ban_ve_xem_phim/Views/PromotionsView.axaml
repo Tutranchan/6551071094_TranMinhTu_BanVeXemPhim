@@ -1,0 +1,79 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Ban_ve_xem_phim.Views.PromotionsView">
+    <StackPanel Spacing="20">
+        <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="4">
+                <TextBlock Text="Quản lý khuyến mãi" Classes="h1"/>
+                <TextBlock Text="Mã giảm giá và chương trình ưu đãi" Classes="muted"/>
+            </StackPanel>
+            <Button Grid.Column="1" x:Name="BtnAdd" Content="+ Tạo khuyến mãi" Classes="primary" VerticalAlignment="Center"/>
+        </Grid>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button x:Name="TRun" Content="Đang chạy (4)" Classes="tab active"/>
+            <Button x:Name="TSoon" Content="Sắp diễn ra (2)" Classes="tab"/>
+            <Button x:Name="TExp" Content="Đã hết hạn (8)" Classes="tab"/>
+        </StackPanel>
+
+        <Grid ColumnDefinitions="*,16,Auto">
+            <ItemsControl x:Name="Cards" VerticalAlignment="Top">
+                <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Classes="card" Padding="0" Width="290" Margin="0,0,16,16" ClipToBounds="True">
+                            <StackPanel>
+                                <Border Classes="poster" Height="110" CornerRadius="12,12,0,0">
+                                    <TextBlock Text="Banner" Classes="caption" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel Margin="16" Spacing="8">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBlock Text="{Binding Name}" Classes="h4"/>
+                                        <Border Grid.Column="1" Classes="badge" Background="{Binding Bg}"><TextBlock Text="{Binding Status}" FontSize="12" Foreground="{Binding Fg}"/></Border>
+                                    </Grid>
+                                    <Border Classes="badge" Background="{DynamicResource PrimarySoftBrush}" Padding="10,3"><TextBlock Text="{Binding Code}" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryBrush}"/></Border>
+                                    <TextBlock Text="{Binding Desc}"/>
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBlock Text="{Binding Period}" Classes="caption" VerticalAlignment="Center"/>
+                                        <Button Grid.Column="1" Content="Chỉnh sửa" Classes="sm"/>
+                                    </Grid>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Border Grid.Column="2" x:Name="Drawer" Classes="card" Width="380" IsVisible="False" VerticalAlignment="Top">
+                <StackPanel Spacing="14">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="Tạo khuyến mãi" Classes="h3"/>
+                        <Button Grid.Column="1" x:Name="BtnClose" Content="Đóng" Classes="ghost sm"/>
+                    </Grid>
+                    <StackPanel><TextBlock Text="Tên chương trình *" Classes="label"/><TextBox x:Name="FName" PlaceholderText="Nhập tên"/><TextBlock x:Name="NameErr" Classes="error" IsVisible="False" Text="Vui lòng nhập tên chương trình."/></StackPanel>
+                    <StackPanel><TextBlock Text="Mã giảm giá *" Classes="label"/><TextBox x:Name="FCode" PlaceholderText="VD: TET27"/><TextBlock x:Name="CodeErr" Classes="error" IsVisible="False" Text="Vui lòng nhập mã giảm giá."/></StackPanel>
+                    <StackPanel><TextBlock Text="Loại giảm" Classes="label"/>
+                        <StackPanel Orientation="Horizontal" Spacing="16"><RadioButton Content="Theo phần trăm" GroupName="t" IsChecked="True"/><RadioButton Content="Theo số tiền" GroupName="t"/></StackPanel>
+                    </StackPanel>
+                    <Grid ColumnDefinitions="*,12,*">
+                        <StackPanel><TextBlock Text="Giá trị giảm" Classes="label"/><TextBox x:Name="FValue" Text="20"/></StackPanel>
+                        <StackPanel Grid.Column="2"><TextBlock Text="Giảm tối đa" Classes="label"/><TextBox Text="50000"/></StackPanel>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,12,*">
+                        <StackPanel><TextBlock Text="Ngày bắt đầu" Classes="label"/><TextBox x:Name="FStart" PlaceholderText="dd/mm/yyyy"/></StackPanel>
+                        <StackPanel Grid.Column="2"><TextBlock Text="Ngày kết thúc" Classes="label"/><TextBox x:Name="FEnd" PlaceholderText="dd/mm/yyyy"/></StackPanel>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,12,*">
+                        <StackPanel><TextBlock Text="Đơn tối thiểu" Classes="label"/><TextBox Text="0"/></StackPanel>
+                        <StackPanel Grid.Column="2"><TextBlock Text="Số lượt dùng" Classes="label"/><TextBox Text="100"/></StackPanel>
+                    </Grid>
+                    <StackPanel><TextBlock Text="Áp dụng cho" Classes="label"/><ComboBox x:Name="FApply"/></StackPanel>
+                    <StackPanel Spacing="6"><TextBlock Text="Điều kiện" Classes="label"/><CheckBox Content="Chỉ thành viên"/><CheckBox Content="Không cộng dồn với ưu đãi khác"/></StackPanel>
+                    <Grid ColumnDefinitions="*,10,*">
+                        <Button x:Name="BtnCancel" Content="Hủy" HorizontalAlignment="Stretch"/>
+                        <Button Grid.Column="2" x:Name="BtnSave" Content="Lưu" Classes="primary" HorizontalAlignment="Stretch"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </StackPanel>
+</UserControl>

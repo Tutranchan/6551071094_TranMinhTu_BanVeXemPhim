@@ -1,0 +1,86 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Ban_ve_xem_phim.Views.AccountView">
+    <StackPanel Spacing="20">
+        <StackPanel Spacing="4">
+            <TextBlock Text="Tài khoản người dùng" Classes="h1"/>
+            <TextBlock Text="Quản lý thông tin cá nhân và bảo mật" Classes="muted"/>
+        </StackPanel>
+        <Grid ColumnDefinitions="260,16,*">
+            <Border Classes="card" VerticalAlignment="Top">
+                <StackPanel Spacing="14">
+                    <StackPanel HorizontalAlignment="Center" Spacing="8">
+                        <Border Width="88" Height="88" CornerRadius="44" Background="{DynamicResource PrimarySoftBrush}" HorizontalAlignment="Center">
+                            <TextBlock Text="A" FontSize="34" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="Nguyễn Văn A" Classes="h4" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="RoleText" Classes="caption" HorizontalAlignment="Center"/>
+                        <Button Content="Đổi ảnh đại diện" Classes="sm" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                    <Border Classes="divider"/>
+                    <StackPanel Spacing="2">
+                        <Button x:Name="MInfo" Content="Thông tin cá nhân" Classes="nav active"/>
+                        <Button x:Name="MPass" Content="Đổi mật khẩu" Classes="nav"/>
+                        <Button x:Name="MNoti" Content="Thông báo" Classes="nav"/>
+                        <Button x:Name="MSession" Content="Phiên đăng nhập" Classes="nav"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Grid.Column="2" Spacing="16">
+                <Border Classes="card" x:Name="PanelInfo">
+                    <StackPanel Spacing="14">
+                        <TextBlock Text="Thông tin cá nhân" Classes="h3"/>
+                        <Grid ColumnDefinitions="*,12,*">
+                            <StackPanel><TextBlock Text="Họ và tên" Classes="label"/><TextBox Text="Nguyễn Văn A"/></StackPanel>
+                            <StackPanel Grid.Column="2"><TextBlock Text="Email" Classes="label"/><TextBox Text="admin@cinetix.vn"/></StackPanel>
+                        </Grid>
+                        <Grid ColumnDefinitions="*,12,*">
+                            <StackPanel><TextBlock Text="Số điện thoại" Classes="label"/><TextBox Text="0901 000 111"/></StackPanel>
+                            <StackPanel Grid.Column="2"><TextBlock Text="Ngày sinh" Classes="label"/><TextBox Text="01/01/1995"/></StackPanel>
+                        </Grid>
+                        <StackPanel><TextBlock Text="Địa chỉ" Classes="label"/><TextBox Text="Quận 1, TP. Hồ Chí Minh"/></StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+                            <Button Content="Hủy"/>
+                            <Button x:Name="BtnSaveInfo" Content="Lưu thay đổi" Classes="primary"/>
+                        </StackPanel>
+                        <TextBlock x:Name="InfoMsg" Classes="caption" Foreground="{DynamicResource SuccessBrush}" IsVisible="False" Text="Đã lưu thông tin cá nhân."/>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="card" x:Name="PanelPass">
+                    <StackPanel Spacing="14">
+                        <TextBlock Text="Đổi mật khẩu" Classes="h3"/>
+                        <StackPanel><TextBlock Text="Mật khẩu hiện tại" Classes="label"/><TextBox x:Name="OldPass" PasswordChar="•" Text="12345678"/></StackPanel>
+                        <Grid ColumnDefinitions="*,12,*">
+                            <StackPanel><TextBlock Text="Mật khẩu mới" Classes="label"/><TextBox x:Name="NewPass" PasswordChar="•" PlaceholderText="Tối thiểu 8 ký tự"/><TextBlock x:Name="NewErr" Classes="error" IsVisible="False" Text="Mật khẩu tối thiểu 8 ký tự."/></StackPanel>
+                            <StackPanel Grid.Column="2"><TextBlock Text="Nhập lại mật khẩu mới" Classes="label"/><TextBox x:Name="ConfPass" PasswordChar="•" PlaceholderText="Nhập lại"/><TextBlock x:Name="ConfErr" Classes="error" IsVisible="False" Text="Mật khẩu nhập lại không khớp."/></StackPanel>
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+                            <Button x:Name="BtnPass" Content="Cập nhật mật khẩu" Classes="primary"/>
+                        </StackPanel>
+                        <TextBlock x:Name="PassMsg" Classes="caption" Foreground="{DynamicResource SuccessBrush}" IsVisible="False" Text="Đã cập nhật mật khẩu."/>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="card" x:Name="PanelNoti" IsVisible="False">
+                    <StackPanel Spacing="14">
+                        <TextBlock Text="Thông báo" Classes="h3"/>
+                        <ToggleSwitch Content="Thông báo suất chiếu sắp bắt đầu" IsChecked="True"/>
+                        <ToggleSwitch Content="Cảnh báo vé bị hủy / hoàn" IsChecked="True"/>
+                        <ToggleSwitch Content="Báo cáo doanh thu hằng ngày qua email"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="card" x:Name="PanelSession" IsVisible="False">
+                    <StackPanel Spacing="14">
+                        <TextBlock Text="Phiên đăng nhập" Classes="h3"/>
+                        <Grid ColumnDefinitions="*,Auto"><StackPanel><TextBlock Text="Windows - Máy hiện tại" FontWeight="Medium"/><TextBlock Text="Hoạt động ngay bây giờ" Classes="caption"/></StackPanel><Border Grid.Column="1" Classes="badge" Background="#0F2E27"><TextBlock Text="Hiện tại" FontSize="12" Foreground="{DynamicResource SuccessBrush}"/></Border></Grid>
+                        <Border Classes="divider"/>
+                        <Grid ColumnDefinitions="*,Auto"><StackPanel><TextBlock Text="Chrome - Quầy số 2" FontWeight="Medium"/><TextBlock Text="Hôm qua 22:14" Classes="caption"/></StackPanel><Button Grid.Column="1" Content="Đăng xuất" Classes="danger sm"/></Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </StackPanel>
+</UserControl>

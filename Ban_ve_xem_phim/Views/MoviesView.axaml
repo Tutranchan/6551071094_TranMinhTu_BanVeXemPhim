@@ -1,0 +1,101 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Ban_ve_xem_phim.Views.MoviesView">
+    <StackPanel Spacing="20">
+        <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="4">
+                <TextBlock Text="Quản lý phim" Classes="h1"/>
+                <TextBlock x:Name="CountText" Classes="muted"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <Button x:Name="BtnImport" Content="Nhập Excel"/>
+                <Button x:Name="BtnAdd" Content="+ Thêm phim" Classes="primary"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid ColumnDefinitions="*,16,Auto">
+            <Border Classes="card" Padding="0" VerticalAlignment="Top">
+                <StackPanel>
+                    <Grid ColumnDefinitions="2*,12,*,12,*,12,*" Margin="16">
+                        <TextBox x:Name="Search" PlaceholderText="Tìm kiếm..."/>
+                        <ComboBox Grid.Column="2" x:Name="FGenre" PlaceholderText="Thể loại"/>
+                        <ComboBox Grid.Column="4" x:Name="FStatus" PlaceholderText="Trạng thái"/>
+                        <ComboBox Grid.Column="6" x:Name="FAge" PlaceholderText="Độ tuổi"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="3*,1.5*,*,1.2*,1.3*,100" Margin="16,8">
+                        <TextBlock Text="Phim" Classes="caption"/><TextBlock Grid.Column="1" Text="Thể loại" Classes="caption"/>
+                        <TextBlock Grid.Column="2" Text="Thời lượng" Classes="caption"/><TextBlock Grid.Column="3" Text="Khởi chiếu" Classes="caption"/>
+                        <TextBlock Grid.Column="4" Text="Trạng thái" Classes="caption"/>
+                    </Grid>
+                    <ListBox x:Name="Rows">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="3*,1.5*,*,1.2*,1.3*,100">
+                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                        <Border Classes="poster" Width="34" Height="48" ClipToBounds="True"><Image Source="{Binding PosterImage}" Stretch="UniformToFill"/></Border>
+                                        <TextBlock Text="{Binding Title}" FontWeight="Medium" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="200"/>
+                                        <Border Classes="badge" Background="{Binding AgeBg}" Padding="6,1"><TextBlock Text="{Binding Age}" FontSize="11" Foreground="{Binding AgeFg}"/></Border>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Text="{Binding Genre}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding DurationText}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="3" Text="{Binding Release}" VerticalAlignment="Center"/>
+                                    <Border Grid.Column="4" Classes="badge" Background="{Binding Bg}"><TextBlock Text="{Binding Status}" FontSize="12" Foreground="{Binding Fg}"/></Border>
+                                    <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="2" HorizontalAlignment="Right">
+                                        <Button x:Name="RowEdit" Content="Sửa" Classes="ghost sm"/>
+                                        <Button x:Name="RowDelete" Content="Xóa" Classes="ghost sm" Foreground="{DynamicResource ErrorBrush}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Padding="16,12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock x:Name="PageInfo" Classes="muted" VerticalAlignment="Center"/>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                                <Button Content="1" Classes="tab sm active" Padding="0" Width="34"/>
+                                <Button Content="2" Classes="tab sm" Padding="0" Width="34"/>
+                                <Button Content="3" Classes="tab sm" Padding="0" Width="34"/>
+                                <TextBlock Text="..." VerticalAlignment="Center" Classes="muted"/>
+                                <Button Content="16" Classes="tab sm" Padding="0" Width="34"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- Drawer -->
+            <Border Grid.Column="2" x:Name="Drawer" Classes="card" Width="380" IsVisible="False" VerticalAlignment="Top">
+                <StackPanel Spacing="14">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock x:Name="DrawerTitle" Text="Thêm phim mới" Classes="h3"/>
+                        <Button Grid.Column="1" x:Name="BtnClose" Content="Đóng" Classes="ghost sm"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="90,14,*">
+                        <Border Classes="poster" Height="135"><TextBlock Text="2:3" Classes="caption" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                        <StackPanel Grid.Column="2" Spacing="6" VerticalAlignment="Center">
+                            <TextBlock Text="Tải poster" FontWeight="SemiBold"/>
+                            <Button Content="Chọn ảnh" HorizontalAlignment="Left" Classes="sm"/>
+                            <TextBlock Text="JPG, PNG. Tỷ lệ 2:3." Classes="caption"/>
+                        </StackPanel>
+                    </Grid>
+                    <StackPanel><TextBlock Text="Tên phim *" Classes="label"/><TextBox x:Name="FName" PlaceholderText="Nhập tên phim"/><TextBlock x:Name="NameErr" Classes="error" IsVisible="False" Text="Vui lòng nhập tên phim."/></StackPanel>
+                    <Grid ColumnDefinitions="*,12,*">
+                        <StackPanel><TextBlock Text="Thể loại *" Classes="label"/><ComboBox x:Name="FormGenre" PlaceholderText="Chọn"/></StackPanel>
+                        <StackPanel Grid.Column="2"><TextBlock Text="Độ tuổi" Classes="label"/><ComboBox x:Name="FormAge" PlaceholderText="Chọn"/></StackPanel>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,12,*">
+                        <StackPanel><TextBlock Text="Thời lượng (phút)" Classes="label"/><TextBox x:Name="FDuration" Text="120"/><TextBlock x:Name="DurErr" Classes="error" IsVisible="False" Text="Thời lượng phải lớn hơn 0."/></StackPanel>
+                        <StackPanel Grid.Column="2"><TextBlock Text="Ngày khởi chiếu" Classes="label"/><TextBox x:Name="FRelease" PlaceholderText="dd/mm/yyyy"/></StackPanel>
+                    </Grid>
+                    <StackPanel><TextBlock Text="Link trailer" Classes="label"/><TextBox PlaceholderText="https://"/></StackPanel>
+                    <StackPanel><TextBlock Text="Mô tả" Classes="label"/><TextBox Classes="area" PlaceholderText="Nhập tóm tắt nội dung..."/></StackPanel>
+                    <Grid ColumnDefinitions="*,10,*">
+                        <Button x:Name="BtnCancel" Content="Hủy" HorizontalAlignment="Stretch"/>
+                        <Button Grid.Column="2" x:Name="BtnSave" Content="Lưu phim" Classes="primary" HorizontalAlignment="Stretch"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </StackPanel>
+</UserControl>
+

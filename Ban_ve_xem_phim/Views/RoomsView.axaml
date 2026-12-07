@@ -1,0 +1,82 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Ban_ve_xem_phim.Controls"
+             x:Class="Ban_ve_xem_phim.Views.RoomsView">
+    <StackPanel Spacing="20">
+        <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="4">
+                <TextBlock Text="Phòng chiếu và sơ đồ ghế" Classes="h1"/>
+                <TextBlock Text="5 phòng chiếu" Classes="muted"/>
+            </StackPanel>
+            <Button Grid.Column="1" x:Name="BtnAddRoom" Content="+ Thêm phòng" Classes="primary" VerticalAlignment="Center"/>
+        </Grid>
+
+        <Grid ColumnDefinitions="240,16,*,16,280">
+            <Border Classes="card" Padding="8" VerticalAlignment="Top">
+                <ListBox x:Name="RoomList">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding Info}" Classes="caption"/>
+                                </StackPanel>
+                                <Border Grid.Column="1" Classes="badge" Background="{Binding Bg}"><TextBlock Text="{Binding Status}" FontSize="12" Foreground="{Binding Fg}"/></Border>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+
+            <Border Grid.Column="2" Classes="card" Padding="20" VerticalAlignment="Top">
+                <StackPanel Spacing="16">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock x:Name="RoomTitle" Classes="h3"/>
+                        <Button Grid.Column="1" x:Name="BtnPreview" Content="Xem trước" Classes="sm"/>
+                    </Grid>
+                    <c:SeatMap x:Name="Seats"/>
+                    <Border Classes="divider"/>
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Công cụ vẽ ghế" Classes="label"/>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button x:Name="TNormal" Content="Thường" Classes="tab sm active"/>
+                            <Button x:Name="TVip" Content="VIP" Classes="tab sm"/>
+                            <Button x:Name="TCouple" Content="Ghế đôi" Classes="tab sm"/>
+                            <Button x:Name="TAisle" Content="Lối đi" Classes="tab sm"/>
+                            <Button x:Name="TMaint" Content="Bảo trì" Classes="tab sm"/>
+                        </StackPanel>
+                        <TextBlock Text="Nhấp vào ghế để áp dụng công cụ đang chọn. Kéo chuột để chọn nhiều ghế." Classes="caption"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Grid.Column="4" Spacing="16">
+                <Border Classes="card">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Thuộc tính phòng" Classes="h4"/>
+                        <StackPanel><TextBlock Text="Tên phòng" Classes="label"/><TextBox x:Name="PName"/></StackPanel>
+                        <StackPanel><TextBlock Text="Loại phòng" Classes="label"/><ComboBox x:Name="PType"/></StackPanel>
+                        <Grid ColumnDefinitions="*,12,*">
+                            <StackPanel><TextBlock Text="Số hàng" Classes="label"/><TextBox x:Name="PRows" IsEnabled="False"/></StackPanel>
+                            <StackPanel Grid.Column="2"><TextBlock Text="Số cột" Classes="label"/><TextBox x:Name="PCols" IsEnabled="False"/></StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <Border Classes="card">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Thống kê ghế" Classes="h4"/>
+                        <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Thường" Classes="muted"/><TextBlock Grid.Column="1" x:Name="SNormal" Classes="money"/></Grid>
+                        <Grid ColumnDefinitions="*,Auto"><TextBlock Text="VIP" Classes="muted"/><TextBlock Grid.Column="1" x:Name="SVip" Classes="money"/></Grid>
+                        <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Ghế đôi" Classes="muted"/><TextBlock Grid.Column="1" x:Name="SCouple" Classes="money"/></Grid>
+                        <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Bảo trì" Classes="muted"/><TextBlock Grid.Column="1" x:Name="SMaint" Classes="money"/></Grid>
+                        <Border Classes="divider"/>
+                        <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Tổng sức chứa" FontWeight="SemiBold"/><TextBlock Grid.Column="1" x:Name="STotal" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}"/></Grid>
+                    </StackPanel>
+                </Border>
+                <Button x:Name="BtnSave" Content="Lưu sơ đồ" Classes="primary" HorizontalAlignment="Stretch"/>
+                <Button x:Name="BtnUndo" Content="Hoàn tác" HorizontalAlignment="Stretch"/>
+                <TextBlock x:Name="SavedMsg" Classes="caption" Foreground="{DynamicResource SuccessBrush}" IsVisible="False" Text="Đã lưu sơ đồ ghế."/>
+            </StackPanel>
+        </Grid>
+    </StackPanel>
+</UserControl>

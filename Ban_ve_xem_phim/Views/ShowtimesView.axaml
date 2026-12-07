@@ -1,0 +1,69 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Ban_ve_xem_phim.Views.ShowtimesView">
+    <StackPanel Spacing="20">
+        <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="4">
+                <TextBlock Text="Quản lý suất chiếu" Classes="h1"/>
+                <TextBlock Text="Lịch chiếu theo phòng" Classes="muted"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <Button x:Name="BtnCopy" Content="Sao chép lịch"/>
+                <Button x:Name="BtnAdd" Content="+ Thêm suất chiếu" Classes="primary"/>
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button x:Name="Day0" Content="Hôm nay 07/12" Classes="tab active"/>
+            <Button x:Name="Day1" Content="08/12" Classes="tab"/>
+            <Button x:Name="Day2" Content="09/12" Classes="tab"/>
+            <Button x:Name="Day3" Content="10/12" Classes="tab"/>
+            <Button x:Name="Day4" Content="11/12" Classes="tab"/>
+        </StackPanel>
+
+        <Grid ColumnDefinitions="*,16,Auto">
+            <Border Classes="card" Padding="0" VerticalAlignment="Top">
+                <StackPanel>
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                        <Canvas x:Name="Timeline"/>
+                    </ScrollViewer>
+                    <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Padding="16,12">
+                        <TextBlock Classes="caption" TextWrapping="Wrap" Text="Màu theo phim. Kéo thả để đổi giờ hoặc phòng. Hệ thống cảnh báo khi trùng lịch hoặc thiếu thời gian dọn phòng."/>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" x:Name="Drawer" Classes="card" Width="360" IsVisible="False" VerticalAlignment="Top">
+                <StackPanel Spacing="14">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="Thêm suất chiếu" Classes="h3"/>
+                        <Button Grid.Column="1" x:Name="BtnClose" Content="Đóng" Classes="ghost sm"/>
+                    </Grid>
+                    <StackPanel><TextBlock Text="Phim *" Classes="label"/><ComboBox x:Name="FMovie" PlaceholderText="Chọn phim"/><TextBlock x:Name="MovieErr" Classes="error" IsVisible="False" Text="Vui lòng chọn phim."/></StackPanel>
+                    <StackPanel><TextBlock Text="Phòng chiếu *" Classes="label"/><ComboBox x:Name="FRoom"/></StackPanel>
+                    <Grid ColumnDefinitions="*,12,*">
+                        <StackPanel><TextBlock Text="Ngày chiếu" Classes="label"/><TextBox Text="07/12/2026"/></StackPanel>
+                        <StackPanel Grid.Column="2"><TextBlock Text="Giờ bắt đầu" Classes="label"/><TextBox x:Name="FStart" Text="19:30"/></StackPanel>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,12,*">
+                        <StackPanel><TextBlock Text="Giờ kết thúc" Classes="label"/><TextBox x:Name="FEnd" IsEnabled="False"/></StackPanel>
+                        <StackPanel Grid.Column="2"><TextBlock Text="Dọn phòng (phút)" Classes="label"/><TextBox x:Name="FClean" Text="15"/></StackPanel>
+                    </Grid>
+                    <StackPanel><TextBlock Text="Định dạng" Classes="label"/><ComboBox x:Name="FFormat"/></StackPanel>
+                    <Grid ColumnDefinitions="*,12,*">
+                        <StackPanel><TextBlock Text="Giá vé thường" Classes="label"/><TextBox x:Name="FPrice" Text="90000"/><TextBlock x:Name="PriceErr" Classes="error" IsVisible="False" Text="Giá vé phải lớn hơn 0."/></StackPanel>
+                        <StackPanel Grid.Column="2"><TextBlock Text="Giá vé VIP" Classes="label"/><TextBox Text="110000"/></StackPanel>
+                    </Grid>
+                    <ToggleSwitch Content="Mở bán ngay" IsChecked="True"/>
+                    <Border x:Name="Conflict" Background="#3A1B22" CornerRadius="8" Padding="10,8" IsVisible="False">
+                        <TextBlock x:Name="ConflictText" Foreground="{DynamicResource ErrorBrush}" TextWrapping="Wrap" FontSize="13"/>
+                    </Border>
+                    <Grid ColumnDefinitions="*,10,*">
+                        <Button x:Name="BtnCancel" Content="Hủy" HorizontalAlignment="Stretch"/>
+                        <Button Grid.Column="2" x:Name="BtnSave" Content="Lưu suất" Classes="primary" HorizontalAlignment="Stretch"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </StackPanel>
+</UserControl>

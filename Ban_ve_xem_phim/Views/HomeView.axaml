@@ -1,0 +1,143 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Ban_ve_xem_phim.Views.HomeView">
+    <StackPanel Spacing="40" Margin="40,32,40,0">
+        <!-- Hero -->
+        <Border CornerRadius="16" ClipToBounds="True" Height="380" Background="#070B16">
+            <Grid>
+                <Image Source="avares://Ban_ve_xem_phim/Assets/Posters/dune2.jpg" Stretch="UniformToFill" Opacity="0.45"
+                       HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                    <Image.Effect>
+                        <BlurEffect Radius="26"/>
+                    </Image.Effect>
+                </Image>
+                <Border>
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                            <GradientStop Color="#F2070B16" Offset="0"/>
+                            <GradientStop Color="#AA070B16" Offset="0.55"/>
+                            <GradientStop Color="#CC0F2A44" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+                <Grid ColumnDefinitions="*,Auto" Margin="56,40">
+                    <StackPanel Spacing="14" VerticalAlignment="Center" MaxWidth="560" HorizontalAlignment="Left">
+                        <TextBlock Text="PHIM NỔI BẬT TUẦN NÀY" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryBrush}"/>
+                        <TextBlock Text="Dune: Part Two" FontSize="44" FontWeight="Bold"/>
+                        <TextBlock Text="Khoa học viễn tưởng  -  166 phút  -  Khởi chiếu 01/03/2024" Classes="muted"/>
+                        <TextBlock TextWrapping="Wrap" Classes="muted" Text="Paul Atreides hợp lực cùng Chani và tộc người Fremen trên hành trình trả thù những kẻ đã hủy diệt gia tộc mình."/>
+                        <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,8,0,0">
+                            <Button x:Name="BtnHeroBuy" Content="Mua vé ngay" Classes="primary lg"/>
+                            <Button Content="Xem trailer" Classes="lg"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <Border Grid.Column="1" Classes="poster" Width="200" Height="290" Margin="40,0,0,0" ClipToBounds="True">
+                        <Image Source="avares://Ban_ve_xem_phim/Assets/Posters/dune2.jpg" Stretch="UniformToFill"/>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Mua vé nhanh -->
+        <Border Classes="card" Margin="0,-70,0,0" Padding="20" HorizontalAlignment="Center" Width="1000">
+            <Grid ColumnDefinitions="*,12,*,12,*,12,*,12,Auto">
+                <StackPanel><TextBlock Text="Phim" Classes="label"/><ComboBox x:Name="QbMovie" PlaceholderText="Chọn phim"/></StackPanel>
+                <StackPanel Grid.Column="2"><TextBlock Text="Rạp" Classes="label"/><ComboBox x:Name="QbCinema" PlaceholderText="Chọn rạp"/></StackPanel>
+                <StackPanel Grid.Column="4"><TextBlock Text="Ngày" Classes="label"/><ComboBox x:Name="QbDate" PlaceholderText="Chọn ngày"/></StackPanel>
+                <StackPanel Grid.Column="6"><TextBlock Text="Suất chiếu" Classes="label"/><ComboBox x:Name="QbShow" PlaceholderText="Chọn suất"/></StackPanel>
+                <Button Grid.Column="8" x:Name="BtnQuick" Content="Mua vé nhanh" Classes="primary" VerticalAlignment="Bottom"/>
+            </Grid>
+        </Border>
+
+        <!-- Phim -->
+        <StackPanel Spacing="16">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="Phim đang chiếu" Classes="h2" x:Name="MovieTitle"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                    <Button x:Name="TabNow" Content="Đang chiếu" Classes="tab active"/>
+                    <Button x:Name="TabSoon" Content="Sắp chiếu" Classes="tab"/>
+                    <Button x:Name="TabSpecial" Content="Suất chiếu đặc biệt" Classes="tab"/>
+                </StackPanel>
+            </Grid>
+            <ItemsControl x:Name="MovieList">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Classes="card" Padding="10" Width="200" Margin="0,0,16,16">
+                            <StackPanel Spacing="8">
+                                <Border Classes="poster" Height="270" ClipToBounds="True">
+                                    <Grid>
+                                        <Image Source="{Binding PosterImage}" Stretch="UniformToFill"/>
+                                        <Border Classes="badge" Margin="8" VerticalAlignment="Top" Background="{Binding AgeBg}">
+                                            <TextBlock Text="{Binding Age}" FontSize="11" FontWeight="SemiBold" Foreground="{Binding AgeFg}"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                                <TextBlock Text="{Binding Title}" Classes="h4" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{Binding GenreDuration}" Classes="caption" TextTrimming="CharacterEllipsis"/>
+                                <Grid ColumnDefinitions="Auto,*">
+                                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                        <TextBlock Text="★" Foreground="{DynamicResource WarningBrush}"/>
+                                        <TextBlock Text="{Binding RatingText}" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Content="Mua vé" Classes="primary sm" HorizontalAlignment="Right"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Button x:Name="BtnAllMovies" Content="Xem tất cả phim" HorizontalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Ưu đãi -->
+        <StackPanel Spacing="16">
+            <TextBlock Text="Ưu đãi dành cho bạn" Classes="h2"/>
+            <ItemsControl x:Name="PromoList">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Classes="card" Padding="0" Margin="0,0,16,0" ClipToBounds="True">
+                            <StackPanel>
+                                <Border Height="140" Classes="poster" CornerRadius="12,12,0,0">
+                                    <TextBlock Text="Banner khuyến mãi" Classes="caption" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel Spacing="4" Margin="16">
+                                    <TextBlock Text="{Binding Name}" Classes="h4"/>
+                                    <TextBlock Text="{Binding Text}" Classes="muted"/>
+                                    <TextBlock Text="{Binding Valid}" Classes="caption"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+
+        <!-- 4 bước -->
+        <StackPanel Spacing="16">
+            <TextBlock Text="Đặt vé trong 4 bước" Classes="h2"/>
+            <ItemsControl x:Name="StepList">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Classes="card" Margin="0,0,16,0">
+                            <StackPanel Orientation="Horizontal" Spacing="14">
+                                <Border Width="36" Height="36" CornerRadius="18" Background="{DynamicResource PrimarySoftBrush}">
+                                    <TextBlock Text="{Binding No}" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="{Binding Text}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

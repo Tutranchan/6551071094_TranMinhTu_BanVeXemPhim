@@ -1,0 +1,134 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:Ban_ve_xem_phim.Controls"
+             x:Class="Ban_ve_xem_phim.Views.PosView">
+    <StackPanel Spacing="20">
+        <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="4">
+                <TextBlock Text="Bán vé tại quầy" Classes="h1"/>
+                <TextBlock Text="Ca làm việc: 08:00 - 16:00  -  Quầy số 2" Classes="muted"/>
+            </StackPanel>
+            <Button Grid.Column="1" x:Name="BtnCloseShift" Content="Đóng ca" Classes="danger" VerticalAlignment="Center"/>
+        </Grid>
+
+        <Grid ColumnDefinitions="290,16,*,16,330">
+            <!-- 1. Chọn phim -->
+            <Border Classes="card">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="1. Chọn phim" Classes="h4"/>
+                    <TextBox x:Name="MovieSearch" PlaceholderText="Tìm phim"/>
+                    <ListBox x:Name="MovieList" MaxHeight="260">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="Auto,10,*">
+                                    <Border Classes="poster" Width="36" Height="52" ClipToBounds="True"><Image Source="{Binding PosterImage}" Stretch="UniformToFill"/></Border>
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="2">
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding Genre}" Classes="caption"/>
+                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                            <TextBlock Text="{Binding DurationText}" Classes="caption"/>
+                                            <TextBlock Text="-" Classes="caption"/>
+                                            <TextBlock Text="{Binding Age}" Classes="caption"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBlock Text="Ngày" Classes="label" Margin="0,4,0,0"/>
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Button x:Name="D0" Content="Hôm nay" Classes="tab sm active"/>
+                        <Button x:Name="D1" Content="08/12" Classes="tab sm"/>
+                        <Button x:Name="D2" Content="09/12" Classes="tab sm"/>
+                    </StackPanel>
+                    <TextBlock Text="Suất chiếu" Classes="label" Margin="0,4,0,0"/>
+                    <ItemsControl x:Name="ShowList">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Classes="sm" Margin="0,0,6,6" Padding="10,0">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <TextBlock Text="{Binding Time}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding Room}" Classes="caption"/>
+                                    </StackPanel>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- 2. Chọn ghế -->
+            <Border Grid.Column="2" Classes="card">
+                <StackPanel Spacing="14">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="2. Chọn ghế" Classes="h4"/>
+                        <TextBlock Grid.Column="1" x:Name="RoomInfo" Classes="muted"/>
+                    </Grid>
+                    <c:SeatMap x:Name="Seats"/>
+                    <Border Classes="divider"/>
+                    <ContentControl x:Name="LegendHost" HorizontalAlignment="Center"/>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock x:Name="ChosenText" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                        <Button Grid.Column="1" x:Name="BtnClearSeats" Content="Xóa chọn" Classes="sm"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 3. Hóa đơn -->
+            <Border Grid.Column="4" Classes="card" VerticalAlignment="Top">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="3. Hóa đơn" Classes="h4"/>
+                    <StackPanel Spacing="2">
+                        <TextBlock x:Name="InvMovie" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="InvMeta" Classes="caption"/>
+                    </StackPanel>
+                    <Border Classes="divider"/>
+                    <TextBlock Text="Bắp nước" Classes="label"/>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel><TextBlock Text="Combo 1 (bắp + nước)"/><TextBlock Text="79.000đ" Classes="caption"/></StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                            <Button x:Name="M1" Content="-" Classes="sm" Width="32" Padding="0"/><TextBlock x:Name="Q1" Text="1" Width="20" TextAlignment="Center" VerticalAlignment="Center"/><Button x:Name="P1" Content="+" Classes="sm" Width="32" Padding="0"/>
+                        </StackPanel>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel><TextBlock Text="Nước suối"/><TextBlock Text="15.000đ" Classes="caption"/></StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                            <Button x:Name="M2" Content="-" Classes="sm" Width="32" Padding="0"/><TextBlock x:Name="Q2" Text="0" Width="20" TextAlignment="Center" VerticalAlignment="Center"/><Button x:Name="P2" Content="+" Classes="sm" Width="32" Padding="0"/>
+                        </StackPanel>
+                    </Grid>
+                    <StackPanel><TextBlock Text="Khách hàng (SĐT)" Classes="label"/><TextBox x:Name="CustomerBox" PlaceholderText="Tìm theo số điện thoại"/><TextBlock x:Name="CustomerInfo" Classes="caption" Margin="0,4,0,0"/></StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Mã giảm giá" Classes="label"/>
+                        <Grid ColumnDefinitions="*,8,Auto"><TextBox x:Name="PromoBox" PlaceholderText="Nhập mã"/><Button Grid.Column="2" x:Name="BtnApply" Content="Áp"/></Grid>
+                        <TextBlock x:Name="PromoMsg" Classes="error" IsVisible="False"/>
+                    </StackPanel>
+                    <TextBlock Text="Thanh toán" Classes="label"/>
+                    <UniformGrid Columns="3">
+                        <Button x:Name="PayCash" Content="Tiền mặt" Classes="tab sm active" HorizontalAlignment="Stretch"/>
+                        <Button x:Name="PayCard" Content="Thẻ" Classes="tab sm" HorizontalAlignment="Stretch"/>
+                        <Button x:Name="PayQr" Content="QR" Classes="tab sm" HorizontalAlignment="Stretch"/>
+                    </UniformGrid>
+                    <Border Classes="divider"/>
+                    <Grid ColumnDefinitions="*,Auto"><TextBlock x:Name="LTicket" Classes="muted"/><TextBlock Grid.Column="1" x:Name="VTicket" Classes="money"/></Grid>
+                    <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Bắp nước" Classes="muted"/><TextBlock Grid.Column="1" x:Name="VFood" Classes="money"/></Grid>
+                    <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Giảm giá" Classes="muted"/><TextBlock Grid.Column="1" x:Name="VDisc" Classes="money" Foreground="{DynamicResource SuccessBrush}"/></Grid>
+                    <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Tổng cộng" Classes="h4"/><TextBlock Grid.Column="1" x:Name="VTotal" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}"/></Grid>
+                    <StackPanel x:Name="CashPanel">
+                        <TextBlock Text="Tiền khách đưa" Classes="label"/>
+                        <TextBox x:Name="CashBox" Text="300000"/>
+                        <TextBlock x:Name="ChangeText" Classes="caption" Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <Button x:Name="BtnPay" Content="Thanh toán và in vé" Classes="primary lg" HorizontalAlignment="Stretch"/>
+                    <Button x:Name="BtnCancel" Content="Hủy đơn" Classes="danger" HorizontalAlignment="Stretch"/>
+                    <Border x:Name="SuccessBox" Background="#0F2E27" CornerRadius="8" Padding="12" IsVisible="False">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="Thanh toán thành công" FontWeight="SemiBold" Foreground="{DynamicResource SuccessBrush}"/>
+                            <TextBlock x:Name="SuccessText" Classes="caption"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </StackPanel>
+</UserControl>

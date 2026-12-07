@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Ban_ve_xem_phim.Views.StaffShell">
+    <Grid ColumnDefinitions="240,*">
+        <Border Background="{DynamicResource SidebarBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,1,0" Padding="16,20">
+            <Grid RowDefinitions="Auto,Auto,*,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="10" Margin="6,0,0,24">
+                    <Border Width="32" Height="32" CornerRadius="8" Background="{DynamicResource PrimaryBrush}">
+                        <TextBlock Text="C" FontWeight="Bold" FontSize="18" Foreground="#070B16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="CineTix" Classes="h3" VerticalAlignment="Center"/>
+                </StackPanel>
+                <TextBlock Grid.Row="1" x:Name="RoleLabel" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Text3Brush}" Margin="14,0,0,8"/>
+                <ScrollViewer Grid.Row="2"><StackPanel x:Name="Menu" Spacing="2"/></ScrollViewer>
+                <Border Grid.Row="3" Classes="card" Padding="10" Background="{DynamicResource Surface2Brush}">
+                    <Grid ColumnDefinitions="Auto,10,*,Auto">
+                        <Border Width="34" Height="34" CornerRadius="17" Background="{DynamicResource PrimarySoftBrush}">
+                            <TextBlock Text="A" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                            <TextBlock Text="Nguyễn Văn A" FontWeight="SemiBold" FontSize="13"/>
+                            <TextBlock x:Name="RoleName" Classes="caption"/>
+                        </StackPanel>
+                        <Button Grid.Column="3" x:Name="BtnLogout" Content="Thoát" Classes="ghost sm"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1" RowDefinitions="64,*">
+            <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1" Padding="28,0">
+                <Grid ColumnDefinitions="*,Auto,Auto">
+                    <TextBox Width="380" HorizontalAlignment="Left" PlaceholderText="Tìm phim, mã vé, khách hàng..." VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" x:Name="DateText" Classes="muted" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                    <Border Grid.Column="2" Width="36" Height="36" CornerRadius="18" Background="{DynamicResource PrimarySoftBrush}" VerticalAlignment="Center">
+                        <TextBlock Text="A" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </Border>
+            <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+                <ContentControl x:Name="Page" Margin="28,24"/>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>
