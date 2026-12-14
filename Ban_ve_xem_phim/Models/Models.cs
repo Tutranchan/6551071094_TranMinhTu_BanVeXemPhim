@@ -38,8 +38,12 @@ public class Movie : Badged
     public string Status { get; set; } = "Đang chiếu";
     public double Rating { get; set; } = 8.4;
     public string Poster { get; set; } = "avares://Ban_ve_xem_phim/Assets/Posters/dune2.jpg";
+    public string Synopsis { get; set; } = "";
+    public string Director { get; set; } = "";
+    public string Cast { get; set; } = "";
 
     [NotMapped] public Avalonia.Media.Imaging.Bitmap? PosterImage => LoadAsset(Poster);
+    [NotMapped] public bool HasNoPoster => PosterImage is null;
     [NotMapped] public override string BadgeText => Status;
     [NotMapped] public string GenreDuration => $"{Genre} - {Duration} phút";
     [NotMapped] public string AgeFg => Tone.Of(Age).Fg;

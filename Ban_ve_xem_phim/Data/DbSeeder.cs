@@ -15,15 +15,16 @@ public static class DbSeeder
         db.Database.EnsureCreated();
         try
         {
-            // Kiểm tra schema mới (có cột Poster) và dữ liệu phim thật
-            if (db.Movies.Any(m => m.Title == "Hành Tinh Bóng Tối"))
+            // Kiểm tra schema mới (có cột Poster) và dữ liệu phim mới nhất
+            if (db.Movies.Any(m => m.Title == "Hành Tinh Bóng Tối") ||
+                db.Movies.Any(m => m.Title == "Interstellar" || m.Title == "Lật Mặt 7: Một Điều Ước"))
             {
                 db.Database.EnsureDeleted();
                 db.Database.EnsureCreated();
             }
             else
             {
-                _ = db.Movies.Select(m => m.Poster).FirstOrDefault();
+                _ = db.Movies.Select(m => new { m.Poster, m.Synopsis, m.Director, m.Cast }).FirstOrDefault();
             }
         }
         catch
@@ -36,17 +37,35 @@ public static class DbSeeder
 
     public static void Seed(CineTixDbContext db)
     {
-        if (!db.Movies.Any())
+        var seedMovies = new List<Movie>
         {
-            db.Movies.AddRange(
-                new Movie { Title = "Dune: Part Two", Genre = "Khoa học viễn tưởng", Duration = 166, Age = "T13", Release = "01/03/2024", Status = "Đang chiếu", Rating = 8.5, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/dune2.jpg" },
-                new Movie { Title = "Top Gun: Maverick", Genre = "Hành động", Duration = 130, Age = "T13", Release = "27/05/2022", Status = "Đang chiếu", Rating = 8.2, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/top_gun_maverick.jpg" },
-                new Movie { Title = "Alien: Romulus", Genre = "Kinh dị", Duration = 119, Age = "T18", Release = "16/08/2024", Status = "Sắp chiếu", Rating = 7.3, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/alien_romulus.jpg" },
-                new Movie { Title = "Deadpool & Wolverine", Genre = "Hành động", Duration = 128, Age = "T18", Release = "26/07/2024", Status = "Đang chiếu", Rating = 7.8, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/deadpool_wolverine.jpg" },
-                new Movie { Title = "Inside Out 2", Genre = "Hoạt hình", Duration = 96, Age = "P", Release = "14/06/2024", Status = "Đang chiếu", Rating = 7.6, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/inside_out_2.jpg" },
-                new Movie { Title = "Oppenheimer", Genre = "Tâm lý", Duration = 180, Age = "T16", Release = "21/07/2023", Status = "Sắp chiếu", Rating = 8.3, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/oppenheimer.jpg" },
-                new Movie { Title = "Ford v Ferrari", Genre = "Thể thao", Duration = 152, Age = "T13", Release = "15/11/2019", Status = "Ngừng chiếu", Rating = 8.1, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/ford_v_ferrari.jpg" }
-            );
+            new() { Title = "Avengers: Doomsday", Genre = "Hành động", Duration = 165, Age = "T13", Release = "18/12/2026", Status = "Sắp chiếu", Rating = 8.9, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/avengers_doomsday.jpg", Director = "Anthony & Joe Russo", Cast = "Robert Downey Jr., Chris Hemsworth, Pedro Pascal", Synopsis = "Khi đa vũ trụ đứng trước bờ vực sụp đổ, biệt đội Avengers buộc phải tập hợp lại để đối đầu với Doctor Doom — mối đe dọa trí tuệ và quyền năng bậc nhất từng xuất hiện." },
+            new() { Title = "Dune: Messiah", Genre = "Khoa học viễn tưởng", Duration = 172, Age = "T13", Release = "18/12/2026", Status = "Sắp chiếu", Rating = 8.8, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/dune_messiah.jpg", Director = "Denis Villeneuve", Cast = "Timothée Chalamet, Zendaya, Florence Pugh", Synopsis = "Mười hai năm sau khi lên ngôi Hoàng đế, Paul Atreides phải đối diện với cuộc thánh chiến mang tên mình lan khắp thiên hà và những âm mưu lật đổ từ chính nội bộ đế chế." },
+            new() { Title = "Supergirl: Woman of Tomorrow", Genre = "Hành động", Duration = 128, Age = "T13", Release = "26/06/2026", Status = "Sắp chiếu", Rating = 7.9, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/supergirl.jpg", Director = "Craig Gillespie", Cast = "Milly Alcock, Matthias Schoenaerts, Eve Ridley", Synopsis = "Kara Zor-El du hành xuyên qua những hành tinh khắc nghiệt cùng chú chó Krypto và một cô gái trẻ để tìm kiếm công lý sau bi kịch gia đình." },
+            new() { Title = "Toy Story 5", Genre = "Hoạt hình", Duration = 102, Age = "P", Release = "19/06/2026", Status = "Sắp chiếu", Rating = 8.2, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/toy_story_5.jpg", Director = "Andrew Stanton", Cast = "Tom Hanks, Tim Allen, Joan Cusack", Synopsis = "Woody, Buzz Lightyear và nhóm đồ chơi quen thuộc phải đối mặt với thử thách mới mang tên thời đại công nghệ khi những thiết bị điện tử chiếm trọn sự chú ý của trẻ nhỏ." },
+            new() { Title = "The Mandalorian & Grogu", Genre = "Khoa học viễn tưởng", Duration = 135, Age = "T13", Release = "22/05/2026", Status = "Sắp chiếu", Rating = 8.1, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/mandalorian_grogu.jpg", Director = "Jon Favreau", Cast = "Pedro Pascal, Sigourney Weaver, Jeremy Allen White", Synopsis = "Thợ săn tiền thưởng Din Djarin cùng cậu bé Grogu bước vào nhiệm vụ điện ảnh quy mô lớn bảo vệ nền Cộng hòa Mới khỏi tàn dư Đế Chế." },
+            new() { Title = "Avatar: Fire and Ash", Genre = "Khoa học viễn tưởng", Duration = 195, Age = "T13", Release = "19/12/2025", Status = "Đang chiếu", Rating = 8.6, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/avatar_fire_and_ash.jpg", Director = "James Cameron", Cast = "Sam Worthington, Zoe Saldaña, Oona Chaplin", Synopsis = "Gia tộc Sully chạm trán bộ tộc Tro Tàn (Ash People) đầy bí ẩn và hiếu chiến sống quanh vùng núi lửa Pandora, mở ra cuộc chiến sinh tồn khốc liệt mới." },
+            new() { Title = "Zootopia 2", Genre = "Hoạt hình", Duration = 108, Age = "P", Release = "26/11/2025", Status = "Đang chiếu", Rating = 8.4, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/zootopia_2.jpg", Director = "Jared Bush, Byron Howard", Cast = "Ginnifer Goodwin, Jason Bateman, Ke Huy Quan", Synopsis = "Bộ đôi cảnh sát Judy Hopps và Nick Wilde tái xuất trong vụ án truy tìm một loài bò sát bí ẩn làm đảo lộn trật tự của thành phố động vật Zootopia." },
+            new() { Title = "The Fantastic Four: First Steps", Genre = "Khoa học viễn tưởng", Duration = 132, Age = "T13", Release = "25/07/2025", Status = "Đang chiếu", Rating = 8.0, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/fantastic_four.jpg", Director = "Matt Shakman", Cast = "Pedro Pascal, Vanessa Kirby, Joseph Quinn", Synopsis = "Trong thế giới mang phong cách vị lai thập niên 1960, Bộ Tứ Siêu Đẳng phải bảo vệ Trái Đất trước thực thể vũ trụ Galactus và sứ giả Silver Surfer." },
+            new() { Title = "Superman", Genre = "Hành động", Duration = 130, Age = "T13", Release = "11/07/2025", Status = "Đang chiếu", Rating = 8.1, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/superman_2025.jpg", Director = "James Gunn", Cast = "David Corenswet, Rachel Brosnahan, Nicholas Hoult", Synopsis = "Clark Kent tìm cách dung hòa di sản hành tinh Krypton với cuộc sống phóng viên tại Metropolis, khẳng định lòng nhân ái và niềm hy vọng giữa thế giới đầy hoài nghi." },
+            new() { Title = "Jurassic World Rebirth", Genre = "Phiêu lưu", Duration = 134, Age = "T13", Release = "02/07/2025", Status = "Đang chiếu", Rating = 7.8, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/jurassic_world_rebirth.jpg", Director = "Gareth Edwards", Cast = "Scarlett Johansson, Mahershala Ali, Jonathan Bailey", Synopsis = "Một đội đặc nhiệm tiến vào vùng xích đạo biệt lập nơi những loài khủng long cuối cùng sinh sống nhằm thu thập mẫu ADN quý giá cho y học nhân loại." },
+            new() { Title = "Mission: Impossible – The Final Reckoning", Genre = "Hành động", Duration = 169, Age = "T16", Release = "23/05/2025", Status = "Đang chiếu", Rating = 8.3, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/mi_final_reckoning.jpg", Director = "Christopher McQuarrie", Cast = "Tom Cruise, Hayley Atwell, Simon Pegg", Synopsis = "Ethan Hunt và đội IMF chạy đua với thời gian trên khắp địa cầu để vô hiệu hóa trí tuệ nhân tạo Thực Thể (The Entity) trước khi nó kiểm soát toàn bộ kho vũ khí hạt nhân." },
+            new() { Title = "Moana 2", Genre = "Hoạt hình", Duration = 100, Age = "P", Release = "27/11/2024", Status = "Đang chiếu", Rating = 7.5, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/moana_2.jpg", Director = "David Derrick Jr.", Cast = "Auli'i Cravalho, Dwayne Johnson", Synopsis = "Nhận được lời triệu hồi bất ngờ từ tổ tiên, Moana cùng á thần Maui và thủy thủ đoàn mới dong buồm tiến vào vùng biển thất lạc của châu Đại Dương." },
+            new() { Title = "Gladiator II", Genre = "Hành động", Duration = 148, Age = "T18", Release = "22/11/2024", Status = "Đang chiếu", Rating = 7.7, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/gladiator_2.jpg", Director = "Ridley Scott", Cast = "Paul Mescal, Pedro Pascal, Denzel Washington", Synopsis = "Sau khi quê hương bị quân đội La Mã chinh phạt, Lucius bị bắt làm nô lệ và phải bước vào đấu trường Colosseum để chiến đấu vì danh dự và tự do của thành Rome." },
+            new() { Title = "Alien: Romulus", Genre = "Kinh dị", Duration = 119, Age = "T18", Release = "16/08/2024", Status = "Đang chiếu", Rating = 7.3, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/alien_romulus.jpg", Director = "Fede Álvarez", Cast = "Cailee Spaeny, David Jonsson, Archie Renaux", Synopsis = "Một nhóm thực dân trẻ tuổi đột nhập vào trạm không gian bỏ hoang để tìm kiếm thiết bị sinh tồn, nhưng vô tình đánh thức sinh vật ngoài hành tinh đáng sợ nhất vũ trụ." },
+            new() { Title = "Deadpool & Wolverine", Genre = "Hành động", Duration = 128, Age = "T18", Release = "26/07/2024", Status = "Đang chiếu", Rating = 7.8, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/deadpool_wolverine.jpg", Director = "Shawn Levy", Cast = "Ryan Reynolds, Hugh Jackman, Emma Corrin", Synopsis = "Wade Wilson buộc phải hợp tác bất đắc dĩ với một phiên bản Wolverine đầy u uất trong hành trình xuyên đa vũ trụ nhằm cứu lấy dòng thời gian của những người mình yêu thương." },
+            new() { Title = "Inside Out 2", Genre = "Hoạt hình", Duration = 96, Age = "P", Release = "14/06/2024", Status = "Đang chiếu", Rating = 7.6, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/inside_out_2.jpg", Director = "Kelsey Mann", Cast = "Amy Poehler, Maya Hawke, Phyllis Smith", Synopsis = "Khi Riley bước vào tuổi dậy thì, trung tâm điều khiển cảm xúc bỗng xuất hiện những vị khách mới như Lo Âu, Ganh Tị và Xấu Hổ làm đảo lộn mọi thứ." },
+            new() { Title = "Dune: Part Two", Genre = "Khoa học viễn tưởng", Duration = 166, Age = "T13", Release = "01/03/2024", Status = "Đang chiếu", Rating = 8.5, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/dune2.jpg", Director = "Denis Villeneuve", Cast = "Timothée Chalamet, Zendaya, Javier Bardem", Synopsis = "Paul Atreides hợp lực cùng Chani và tộc người Fremen trên hành trình trả thù những kẻ đã hủy diệt gia tộc mình, đồng thời đối mặt với lựa chọn giữa tình yêu và vận mệnh vũ trụ." },
+            new() { Title = "Oppenheimer", Genre = "Tâm lý", Duration = 180, Age = "T16", Release = "21/07/2023", Status = "Ngừng chiếu", Rating = 8.3, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/oppenheimer.jpg", Director = "Christopher Nolan", Cast = "Cillian Murphy, Emily Blunt, Robert Downey Jr.", Synopsis = "Chân dung nhà vật lý lý thuyết J. Robert Oppenheimer và vai trò của ông trong Dự án Manhattan phát triển vũ khí hạt nhân làm thay đổi lịch sử nhân loại." },
+            new() { Title = "Top Gun: Maverick", Genre = "Hành động", Duration = 130, Age = "T13", Release = "27/05/2022", Status = "Ngừng chiếu", Rating = 8.2, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/top_gun_maverick.jpg", Director = "Joseph Kosinski", Cast = "Tom Cruise, Miles Teller, Jennifer Connelly", Synopsis = "Sau hơn 30 năm phục vụ, phi công huyền thoại Pete 'Maverick' Mitchell trở lại huấn luyện thế hệ phi công ưu tú cho một nhiệm vụ không tưởng." },
+            new() { Title = "Ford v Ferrari", Genre = "Thể thao", Duration = 152, Age = "T13", Release = "15/11/2019", Status = "Ngừng chiếu", Rating = 8.1, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/ford_v_ferrari.jpg", Director = "James Mangold", Cast = "Matt Damon, Christian Bale, Jon Bernthal", Synopsis = "Câu chuyện có thật về nhà thiết kế xe Carroll Shelby và tay đua kỳ cựu Ken Miles trong nỗ lực chế tạo chiếc xe Ford đánh bại đế chế Ferrari tại giải Le Mans 1966." },
+        };
+
+        var existingTitles = db.Movies.Select(m => m.Title).ToHashSet();
+        var missingMovies = seedMovies.Where(m => !existingTitles.Contains(m.Title)).ToList();
+        if (missingMovies.Count > 0)
+        {
+            db.Movies.AddRange(missingMovies);
             db.SaveChanges();
         }
 
@@ -85,9 +104,9 @@ public static class DbSeeder
             db.SaveChanges();
         }
 
-        if (!db.Showtimes.Any())
+        var dbRooms = db.Rooms.OrderBy(r => r.Id).ToList();
+        if (dbRooms.Count > 0)
         {
-            var rooms = db.Rooms.OrderBy(r => r.Id).ToList();
             var movies = db.Movies.ToDictionary(m => m.Title, m => m.Id);
             int Mid(string title) => movies.TryGetValue(title, out var id) ? id : movies.Values.First();
 
@@ -109,24 +128,36 @@ public static class DbSeeder
                 (3, "Top Gun: Maverick", M(19, 0), M(21, 10)),
                 (4, "Inside Out 2", M(13, 0), M(14, 36)),
                 (4, "Inside Out 2", M(16, 0), M(17, 36)),
+                (0, "Avatar: Fire and Ash", M(9, 0), M(12, 15)),
+                (1, "Zootopia 2", M(15, 0), M(16, 48)),
+                (2, "Superman", M(16, 0), M(18, 10)),
+                (3, "Jurassic World Rebirth", M(21, 30), M(23, 44)),
+                (4, "Mission: Impossible – The Final Reckoning", M(18, 30), M(21, 19)),
+                (0, "The Fantastic Four: First Steps", M(22, 0), M(24, 12)),
+                (1, "Gladiator II", M(18, 0), M(20, 28)),
+                (2, "Moana 2", M(9, 15), M(10, 55)),
             };
 
+            var existingShowMovies = db.Showtimes.Select(s => s.MovieTitle).ToHashSet();
+            bool addedShowtimes = false;
             foreach (var s in slots)
             {
-                if (s.RoomIdx >= rooms.Count) continue;
+                if (s.RoomIdx >= dbRooms.Count) continue;
+                if (existingShowMovies.Contains(s.Movie) && db.Showtimes.Any()) continue;
                 db.Showtimes.Add(new Showtime
                 {
-                    RoomId = rooms[s.RoomIdx].Id,
+                    RoomId = dbRooms[s.RoomIdx].Id,
                     MovieId = Mid(s.Movie),
                     MovieTitle = s.Movie,
                     Date = "07/12/2026",
                     StartMinutes = s.Start,
                     EndMinutes = s.End,
                     CleanMinutes = 15,
-                    Format = rooms[s.RoomIdx].Type == "IMAX" ? "IMAX" : "2D phụ đề",
+                    Format = dbRooms[s.RoomIdx].Type == "IMAX" ? "IMAX" : "2D phụ đề",
                 });
+                addedShowtimes = true;
             }
-            db.SaveChanges();
+            if (addedShowtimes) db.SaveChanges();
         }
 
         if (!db.Staffs.Any())

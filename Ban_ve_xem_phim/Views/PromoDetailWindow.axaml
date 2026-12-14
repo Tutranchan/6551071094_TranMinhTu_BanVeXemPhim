@@ -1,0 +1,87 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Ban_ve_xem_phim.Views.PromoDetailWindow"
+        Title="Chi tiết ưu đãi &amp; Combo"
+        Width="540"
+        SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="#0B1020"
+        Foreground="#E6EBF5">
+    <Border Margin="16" CornerRadius="16" Background="#131A2E" BorderBrush="#263050" BorderThickness="1" ClipToBounds="True">
+        <StackPanel Spacing="0">
+            <!-- Header image -->
+            <Border Height="170" ClipToBounds="True">
+                <Grid>
+                    <Image Source="avares://Ban_ve_xem_phim/Assets/Banners/promo_banner.jpg" Stretch="UniformToFill" Opacity="0.85"/>
+                    <Border>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                                <GradientStop Color="#22070B16" Offset="0"/>
+                                <GradientStop Color="#EE131A2E" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Border CornerRadius="10" Padding="10,4" Margin="18" HorizontalAlignment="Left" VerticalAlignment="Top"
+                            Background="#0F2A44" BorderBrush="#38BDF8" BorderThickness="1">
+                        <TextBlock x:Name="TxtBadge" Text="ƯU ĐÃI CINETIX" FontSize="11" FontWeight="Bold" Foreground="#38BDF8"/>
+                    </Border>
+                    <Button x:Name="BtnCloseTop" Content="✕" Width="32" Height="32" Padding="0" CornerRadius="16"
+                            Margin="14" HorizontalAlignment="Right" VerticalAlignment="Top"
+                            Background="#AA070B16" BorderBrush="#263050" Foreground="#E6EBF5"/>
+                </Grid>
+            </Border>
+
+            <!-- Body -->
+            <StackPanel Spacing="16" Margin="24,8,24,24">
+                <StackPanel Spacing="6">
+                    <TextBlock x:Name="TxtTitle" Text="Combo bắp nước" FontSize="22" FontWeight="Bold"/>
+                    <TextBlock x:Name="TxtSubtitle" Text="Giảm 20% khi mua kèm vé" Classes="muted" TextWrapping="Wrap"/>
+                </StackPanel>
+
+                <!-- Promo Code & Price Box -->
+                <Border CornerRadius="10" Padding="14" Background="#101729" BorderBrush="#263050" BorderThickness="1">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="MÃ KHUYẾN MÃI" FontSize="11" FontWeight="SemiBold" Foreground="#9AA6C0"/>
+                            <TextBlock x:Name="TxtCode" Text="COMBO20" FontSize="18" FontWeight="Bold" Foreground="#38BDF8"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Right" Spacing="2">
+                            <TextBlock Text="GIÁ / ƯU ĐÃI" FontSize="11" FontWeight="SemiBold" Foreground="#9AA6C0" HorizontalAlignment="Right"/>
+                            <TextBlock x:Name="TxtPrice" Text="Chỉ từ 79.000đ" FontSize="16" FontWeight="Bold" Foreground="#34D399" HorizontalAlignment="Right"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Combo Details -->
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Chi tiết combo &amp; quyền lợi" Classes="h4"/>
+                    <ItemsControl x:Name="ListItems">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,6">
+                                    <TextBlock Text="✓" Foreground="#34D399" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap" Foreground="#E6EBF5"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <!-- Validity & Conditions -->
+                <Border CornerRadius="10" Padding="12" Background="#0F2A44">
+                    <StackPanel Spacing="4">
+                        <TextBlock x:Name="TxtValid" Text="Hạn sử dụng: 01/12 - 31/12" FontSize="12" FontWeight="SemiBold" Foreground="#38BDF8"/>
+                        <TextBlock x:Name="TxtCondition" Text="Áp dụng khi đặt vé Online hoặc tại quầy CineTix trên toàn quốc." FontSize="12" Foreground="#9AA6C0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Actions -->
+                <Grid ColumnDefinitions="*,12,Auto" Margin="0,4,0,0">
+                    <Button x:Name="BtnBookNow" Content="Đặt vé &amp; Áp dụng ưu đãi" Classes="primary" HorizontalAlignment="Stretch"/>
+                    <Button Grid.Column="2" x:Name="BtnClose" Content="Đóng"/>
+                </Grid>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

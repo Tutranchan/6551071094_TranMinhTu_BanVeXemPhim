@@ -41,6 +41,19 @@
         <Setter Property="CornerRadius" Value="12"/>
         <Setter Property="Padding" Value="16"/>
     </Style>
+    <Style Selector="Border.hoverCard">
+        <Setter Property="RenderTransform" Value="translateY(0px)"/>
+        <Setter Property="Transitions">
+            <Transitions>
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.22" Easing="CubicEaseOut"/>
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.22"/>
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Border.hoverCard:pointerover">
+        <Setter Property="RenderTransform" Value="translateY(-6px)"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
+    </Style>
     <Style Selector="Border.badge">
         <Setter Property="CornerRadius" Value="10"/>
         <Setter Property="Padding" Value="8,2"/>
