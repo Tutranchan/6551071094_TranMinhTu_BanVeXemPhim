@@ -238,7 +238,7 @@ public partial class PosView : UserControl
             Phone = _matchedCustomer?.Phone ?? "-",
             Channel = "Quầy",
             PaymentMethod = _pay,
-            Cashier = "Thu ngân",
+            Cashier = Navigator.CurrentStaff?.Name ?? "Thu ngân",
         });
 
         // Tải lại sơ đồ ghế để ghế vừa bán bị KHÓA ngay lập tức

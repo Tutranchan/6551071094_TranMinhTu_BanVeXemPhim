@@ -20,8 +20,17 @@
                 </StackPanel>
                 <TextBox Grid.Column="2" Width="240" PlaceholderText="Tìm phim..." Margin="0,0,16,0" VerticalAlignment="Center"/>
                 <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                    <Button x:Name="BtnLogin" Content="Đăng nhập"/>
-                    <Button x:Name="BtnRegister" Content="Đăng ký" Classes="primary"/>
+                    <StackPanel x:Name="AuthGuestBox" Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="BtnLogin" Content="Đăng nhập"/>
+                        <Button x:Name="BtnRegister" Content="Đăng ký" Classes="primary"/>
+                    </StackPanel>
+                    <StackPanel x:Name="AuthUserBox" Orientation="Horizontal" Spacing="10" IsVisible="False" VerticalAlignment="Center">
+                        <TextBlock x:Name="UserNameText" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        <Border x:Name="UserTierBadge" Classes="badge" Background="{DynamicResource PrimarySoftBrush}" VerticalAlignment="Center">
+                            <TextBlock x:Name="UserTierText" FontSize="11" Foreground="{DynamicResource PrimaryBrush}"/>
+                        </Border>
+                        <Button x:Name="BtnGuestLogout" Content="Đăng xuất" Classes="sm"/>
+                    </StackPanel>
                 </StackPanel>
             </Grid>
         </Border>

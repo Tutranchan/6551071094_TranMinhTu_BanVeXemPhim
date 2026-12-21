@@ -63,15 +63,28 @@ public static class DbSeeder
             new() { Title = "Oppenheimer", Genre = "Tâm lý", Duration = 180, Age = "T16", Release = "21/07/2023", Status = "Ngừng chiếu", Rating = 8.3, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/oppenheimer.jpg", Director = "Christopher Nolan", Cast = "Cillian Murphy, Emily Blunt, Robert Downey Jr.", Synopsis = "Chân dung nhà vật lý lý thuyết J. Robert Oppenheimer và vai trò của ông trong Dự án Manhattan phát triển vũ khí hạt nhân làm thay đổi lịch sử nhân loại." },
             new() { Title = "Top Gun: Maverick", Genre = "Hành động", Duration = 130, Age = "T13", Release = "27/05/2022", Status = "Ngừng chiếu", Rating = 8.2, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/top_gun_maverick.jpg", Director = "Joseph Kosinski", Cast = "Tom Cruise, Miles Teller, Jennifer Connelly", Synopsis = "Sau hơn 30 năm phục vụ, phi công huyền thoại Pete 'Maverick' Mitchell trở lại huấn luyện thế hệ phi công ưu tú cho một nhiệm vụ không tưởng." },
             new() { Title = "Ford v Ferrari", Genre = "Thể thao", Duration = 152, Age = "T13", Release = "15/11/2019", Status = "Ngừng chiếu", Rating = 8.1, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/ford_v_ferrari.jpg", Director = "James Mangold", Cast = "Matt Damon, Christian Bale, Jon Bernthal", Synopsis = "Câu chuyện có thật về nhà thiết kế xe Carroll Shelby và tay đua kỳ cựu Ken Miles trong nỗ lực chế tạo chiếc xe Ford đánh bại đế chế Ferrari tại giải Le Mans 1966." },
+            new() { Title = "Wicked: For Good", Genre = "Nhạc kịch", Duration = 145, Age = "P", Release = "21/11/2025", Status = "Đang chiếu", Rating = 8.1, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/wicked_for_good.jpg", Director = "Jon M. Chu", Cast = "Cynthia Erivo, Ariana Grande, Jonathan Bailey", Synopsis = "Phần kết tráng lệ của câu chuyện xứ Oz khi Elphaba và Glinda đối mặt với định mệnh và tình bạn vĩnh cửu." },
+            new() { Title = "Now You See Me: Now You Don't", Genre = "Giật gân", Duration = 122, Age = "T13", Release = "14/11/2025", Status = "Đang chiếu", Rating = 7.7, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/now_you_see_me_3.jpg", Director = "Ruben Fleischer", Cast = "Jesse Eisenberg, Woody Harrelson, Isla Fisher", Synopsis = "Nhóm ảo thuật gia Tứ Kỵ Sĩ tái xuất cùng thế hệ trẻ trong phi vụ trộm kim cương táo bạo nhất lịch sử." },
+            new() { Title = "Predator: Badlands", Genre = "Khoa học viễn tưởng", Duration = 118, Age = "T18", Release = "07/11/2025", Status = "Đang chiếu", Rating = 7.9, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/predator_badlands.jpg", Director = "Dan Trachtenberg", Cast = "Elle Fanning", Synopsis = "Một chiến binh Predator trẻ tuổi bị lưu đày phải hợp tác với người máy trên hành tinh khắc nghiệt để chứng tỏ bản lĩnh." },
+            new() { Title = "The Batman: Part II", Genre = "Hành động", Duration = 160, Age = "T16", Release = "02/10/2026", Status = "Sắp chiếu", Rating = 8.7, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/the_batman_part_2.jpg", Director = "Matt Reeves", Cast = "Robert Pattinson, Colin Farrell, Zoë Kravitz", Synopsis = "Bruce Wayne tiếp tục điều tra mạng lưới tội phạm ngầm tại Gotham sau trận đại hồng thủy." },
+            new() { Title = "Spider-Man: Brand New Day", Genre = "Hành động", Duration = 140, Age = "T13", Release = "31/07/2026", Status = "Sắp chiếu", Rating = 8.6, Poster = "avares://Ban_ve_xem_phim/Assets/Posters/spider_man_brand_new_day.jpg", Director = "Destin Daniel Cretton", Cast = "Tom Holland, Zendaya", Synopsis = "Peter Parker bắt đầu chương mới của cuộc đời siêu anh hùng đơn độc giữa lòng New York." },
         };
 
-        var existingTitles = db.Movies.Select(m => m.Title).ToHashSet();
+        var existingMovies = db.Movies.ToList();
+        var existingTitles = existingMovies.Select(m => m.Title).ToHashSet();
         var missingMovies = seedMovies.Where(m => !existingTitles.Contains(m.Title)).ToList();
+        bool changed = false;
+        foreach (var sm in seedMovies)
+        {
+            var ex = existingMovies.FirstOrDefault(m => m.Title == sm.Title && string.IsNullOrEmpty(m.Poster));
+            if (ex != null) { ex.Poster = sm.Poster; changed = true; }
+        }
         if (missingMovies.Count > 0)
         {
             db.Movies.AddRange(missingMovies);
-            db.SaveChanges();
+            changed = true;
         }
+        if (changed) db.SaveChanges();
 
 
         SeedRooms(db);
@@ -220,6 +233,9 @@ public static class DbSeeder
         (3, "Jurassic World Rebirth", M(16, 0)),
         (3, "Gladiator II", M(19, 0)),
         (3, "Deadpool & Wolverine", M(21, 45)),
+        (2, "Wicked: For Good", M(10, 0)),
+        (2, "Now You See Me: Now You Don't", M(14, 0)),
+        (2, "Predator: Badlands", M(18, 0)),
     };
 
     /// <summary>Bảng giá mặc định theo loại phòng: (ghế thường, VIP, ghế đôi).</summary>

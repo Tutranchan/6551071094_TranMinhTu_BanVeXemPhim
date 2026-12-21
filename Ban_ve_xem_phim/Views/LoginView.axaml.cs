@@ -21,10 +21,22 @@ public partial class LoginView : UserControl
 
         BtnLogin.Click += (_, _) => DoLogin();
         LoginPass.KeyDown += (_, e) => { if (e.Key == Avalonia.Input.Key.Enter) DoLogin(); };
+        RegPass.KeyDown += (_, e) => { if (e.Key == Avalonia.Input.Key.Enter) DoRegister(); };
+
         BtnGoogle.Click += (_, _) => Navigator.ShowGuest();
         DemoGuest.Click += (_, _) => Navigator.ShowGuest();
-        DemoStaff.Click += (_, _) => Navigator.ShowStaff(Role.Staff);
-        DemoAdmin.Click += (_, _) => Navigator.ShowStaff(Role.Admin);
+        DemoStaff.Click += (_, _) =>
+        {
+            using var db = new CineTixDbContext();
+            var staff = db.Staffs.FirstOrDefault(s => s.Username == "nv.lan");
+            Navigator.ShowStaff(Role.Staff, staff);
+        };
+        DemoAdmin.Click += (_, _) =>
+        {
+            using var db = new CineTixDbContext();
+            var admin = db.Staffs.FirstOrDefault(s => s.Username == "admin");
+            Navigator.ShowStaff(Role.Admin, admin);
+        };
 
         BtnRegister.Click += (_, _) => DoRegister();
         SetMode(register);
@@ -40,18 +52,21 @@ public partial class LoginView : UserControl
     private void DoLogin()
     {
         var user = (LoginUser.Text ?? "").Trim().ToLowerInvariant();
+        var userNoSpace = user.Replace(" ", "");
         var pass = LoginPass.Text ?? "";
         if (user.Length == 0 || string.IsNullOrEmpty(pass))
         {
-            LoginError.Text = "Vui lòng nhập email/số điện thoại và mật khẩu.";
+            LoginError.Text = "Vui lòng nhập email/tên đăng nhập/SĐT và mật khẩu.";
             LoginError.IsVisible = true;
             return;
         }
         LoginError.IsVisible = false;
 
         using var db = new CineTixDbContext();
-        var staff = db.Staffs.FirstOrDefault(s =>
-            s.Email.ToLower() == user || s.Username.ToLower() == user || s.Phone.Replace(" ", "") == user.Replace(" ", ""));
+        var staff = db.Staffs.ToList().FirstOrDefault(s =>
+            s.Email.ToLowerInvariant() == user
+            || s.Username.ToLowerInvariant() == user
+            || s.Phone.Replace(" ", "") == userNoSpace);
         if (staff != null)
         {
             if (staff.Status == "Đã khóa")
@@ -66,12 +81,14 @@ public partial class LoginView : UserControl
                 LoginError.IsVisible = true;
                 return;
             }
-            Navigator.ShowStaff(staff.Role == "Quản trị viên" || staff.Role == "Quản lý" ? Role.Admin : Role.Staff);
+            var role = staff.Role is "Quản trị viên" or "Quản lý" ? Role.Admin : Role.Staff;
+            Navigator.ShowStaff(role, staff);
             return;
         }
 
-        var customer = db.Customers.FirstOrDefault(c =>
-            c.Email.ToLower() == user || c.Phone.Replace(" ", "") == user.Replace(" ", ""));
+        var customer = db.Customers.ToList().FirstOrDefault(c =>
+            c.Email.ToLowerInvariant() == user
+            || c.Phone.Replace(" ", "") == userNoSpace);
         if (customer != null)
         {
             if (customer.Password != pass)
@@ -80,28 +97,34 @@ public partial class LoginView : UserControl
                 LoginError.IsVisible = true;
                 return;
             }
-            Navigator.ShowGuest();
+            Navigator.ShowGuest(customer: customer);
             return;
         }
 
-        // Demo fallback nếu chưa dùng tài khoản trong DB
-        if (user.StartsWith("admin")) Navigator.ShowStaff(Role.Admin);
-        else if (user.StartsWith("nv") || user.Contains("@cinetix.vn")) Navigator.ShowStaff(Role.Staff);
-        else Navigator.ShowGuest();
+        LoginError.Text = "Tài khoản không tồn tại hoặc mật khẩu không chính xác.";
+        LoginError.IsVisible = true;
     }
 
     private void DoRegister()
     {
-        bool emailOk = Regex.IsMatch(RegEmail.Text ?? "", @"^[^@\s]+@[^@\s]+\.[^@\s]+$");
-        bool passOk = (RegPass.Text ?? "").Length >= 8;
+        var name = (RegName.Text ?? "").Trim();
+        var phone = (RegPhone.Text ?? "").Trim();
+        var phoneDigits = phone.Replace(" ", "").Replace(".", "").Replace("-", "");
+        var email = (RegEmail.Text ?? "").Trim();
+        var pass = RegPass.Text ?? "";
+
+        bool emailOk = Regex.IsMatch(email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$");
+        bool passOk = pass.Length >= 8;
+        bool phoneOk = Regex.IsMatch(phoneDigits, @"^\d{9,11}$");
+
         RegEmailError.IsVisible = !emailOk;
         RegPassError.IsVisible = !passOk;
         RegEmail.Classes.Set("err", !emailOk);
         RegPass.Classes.Set("err", !passOk);
 
-        if (string.IsNullOrWhiteSpace(RegName.Text) || string.IsNullOrWhiteSpace(RegPhone.Text))
+        if (string.IsNullOrWhiteSpace(name) || !phoneOk)
         {
-            RegError.Text = "Vui lòng nhập họ tên và số điện thoại.";
+            RegError.Text = "Vui lòng nhập họ tên và số điện thoại hợp lệ (9-11 chữ số).";
             RegError.IsVisible = true;
             return;
         }
@@ -115,23 +138,32 @@ public partial class LoginView : UserControl
         if (!emailOk || !passOk) return;
 
         using var db = new CineTixDbContext();
-        var email = RegEmail.Text!.Trim();
-        if (!db.Customers.Any(c => c.Email.ToLower() == email.ToLower()))
+        bool dup = db.Customers.ToList().Any(c =>
+            c.Email.Equals(email, StringComparison.OrdinalIgnoreCase)
+            || c.Phone.Replace(" ", "") == phoneDigits);
+        if (dup)
         {
-            db.Customers.Add(new Customer
-            {
-                Name = RegName.Text!.Trim(),
-                Phone = RegPhone.Text!.Trim(),
-                Email = email,
-                Password = RegPass.Text!,
-                Tier = "Thường",
-                Points = "0",
-                Spend = "0đ",
-                Joined = DateTime.Now.ToString("dd/MM/yyyy"),
-                Tickets = "0",
-            });
-            db.SaveChanges();
+            RegError.Text = "Email hoặc số điện thoại này đã được đăng ký.";
+            RegError.IsVisible = true;
+            return;
         }
-        Navigator.ShowGuest();
+
+        var customer = new Customer
+        {
+            Name = name,
+            Phone = phone,
+            Email = email,
+            Password = pass,
+            Tier = "Thường",
+            Points = "0",
+            Spend = "0đ",
+            Joined = DateTime.Now.ToString("dd/MM/yyyy"),
+            Tickets = "0",
+        };
+        db.Customers.Add(customer);
+        db.ActivityLogs.Add(new ActivityLog { Text = $"Khách hàng mới đăng ký: {name}", When = "Vừa xong" });
+        db.SaveChanges();
+
+        Navigator.ShowGuest(customer: customer);
     }
 }

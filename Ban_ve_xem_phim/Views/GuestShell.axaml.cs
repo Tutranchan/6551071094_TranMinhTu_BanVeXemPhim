@@ -12,7 +12,16 @@ public partial class GuestShell : UserControl
         Page.Content = page ?? new HomeView();
         BtnLogin.Click += (_, _) => Navigator.ShowLogin();
         BtnRegister.Click += (_, _) => Navigator.ShowLogin(true);
+        BtnGuestLogout.Click += (_, _) => Navigator.ShowLogin();
         foreach (var b in new[] { BtnLogo, NavNow, NavSoon, NavRoom, NavPromo })
             b.Click += (_, _) => Navigator.ShowGuest();
+
+        if (Navigator.CurrentCustomer is { } c)
+        {
+            AuthGuestBox.IsVisible = false;
+            AuthUserBox.IsVisible = true;
+            UserNameText.Text = c.Name;
+            UserTierText.Text = c.TierLong;
+        }
     }
 }

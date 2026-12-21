@@ -10,15 +10,32 @@ public enum Role { Guest, Staff, Admin }
 public static class Navigator
 {
     public static ContentControl? Host { get; set; }
+    public static Models.Customer? CurrentCustomer { get; set; }
+    public static Models.Staff? CurrentStaff { get; set; }
 
     public static void Show(Control view)
     {
         if (Host != null) Host.Content = view;
     }
 
-    public static void ShowLogin(bool register = false) => Show(new Views.LoginView(register));
-    public static void ShowGuest(Control? page = null) => Show(new Views.GuestShell(page));
-    public static void ShowStaff(Role role) => Show(new Views.StaffShell(role));
+    public static void ShowLogin(bool register = false)
+    {
+        CurrentCustomer = null;
+        CurrentStaff = null;
+        Show(new Views.LoginView(register));
+    }
+
+    public static void ShowGuest(Control? page = null, Models.Customer? customer = null)
+    {
+        if (customer != null) { CurrentCustomer = customer; CurrentStaff = null; }
+        Show(new Views.GuestShell(page));
+    }
+
+    public static void ShowStaff(Role role, Models.Staff? staff = null)
+    {
+        if (staff != null) { CurrentStaff = staff; CurrentCustomer = null; }
+        Show(new Views.StaffShell(role));
+    }
 
     public static string Money(long v) => v.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")) + "đ";
 

@@ -38,7 +38,7 @@ public partial class HomeView : UserControl
 
         QbMovie.ItemsSource = _movies.Where(m => m.Status == "Đang chiếu").Select(m => m.Title).ToList();
         QbCinema.ItemsSource = new[] { "CineTix Quận 1", "CineTix Quận 7", "CineTix Thủ Đức" };
-        QbDate.ItemsSource = new[] { "Hôm nay 07/12", "08/12", "09/12" };
+        QbDate.ItemsSource = new[] { $"Hôm nay {DateTime.Today:dd/MM}", DateTime.Today.AddDays(1).ToString("dd/MM"), DateTime.Today.AddDays(2).ToString("dd/MM") };
         QbShow.ItemsSource = new[] { "14:00", "16:30", "19:30", "22:00" };
         PromoList.ItemsSource = promos;
         StepList.ItemsSource = new[] { new FaqStep("1", "Chọn phim và suất"), new FaqStep("2", "Chọn ghế"), new FaqStep("3", "Chọn bắp nước"), new FaqStep("4", "Thanh toán") };
@@ -60,6 +60,7 @@ public partial class HomeView : UserControl
             MovieList.ItemsSource = status == null
                 ? _movies.Where(m => m.Status != "Ngừng chiếu").Take(6).ToList()
                 : _movies.Where(m => m.Status == status).ToList();
+            BtnAllMovies.IsVisible = true;
         }
         TabNow.Click += (_, _) => Filter(TabNow, "Phim đang chiếu", "Đang chiếu");
         TabSoon.Click += (_, _) => Filter(TabSoon, "Phim sắp chiếu", "Sắp chiếu");
@@ -99,7 +100,13 @@ public partial class HomeView : UserControl
             var m = _movies.FirstOrDefault(x => x.Title == QbMovie.SelectedItem as string) ?? _movies.FirstOrDefault() ?? MockData.Movies[0];
             Navigator.ShowGuest(new BookingView(m));
         };
-        BtnAllMovies.Click += (_, _) => Filter(TabNow, "Phim đang chiếu", "Đang chiếu");
+        BtnAllMovies.Click += (_, _) =>
+        {
+            foreach (var t in tabs) t.Classes.Set("active", false);
+            MovieTitle.Text = $"Tất cả phim ({_movies.Count})";
+            MovieList.ItemsSource = _movies;
+            BtnAllMovies.IsVisible = false;
+        };
 
         MarqueeViewport.PointerEntered += (_, _) => _marqueePaused = true;
         MarqueeViewport.PointerExited += (_, _) => _marqueePaused = false;

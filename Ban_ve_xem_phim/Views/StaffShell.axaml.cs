@@ -21,7 +21,7 @@ public partial class StaffShell : UserControl
         Current = this;
         _role = role;
         RoleLabel.Text = role == Role.Admin ? "QUẢN TRỊ" : "NHÂN VIÊN";
-        RoleName.Text = role == Role.Admin ? "Quản trị viên" : "Thu ngân";
+        RoleName.Text = Navigator.CurrentStaff?.Name ?? (role == Role.Admin ? "Quản trị viên" : "Thu ngân");
         DateText.Text = DateTime.Today.ToString("dddd, dd/MM/yyyy", CultureInfo.GetCultureInfo("vi-VN"));
         BtnLogout.Click += (_, _) => Navigator.ShowLogin();
 

@@ -229,8 +229,8 @@ public partial class BookingView : UserControl
             Showtime = _showtime,
             Seats = sel,
             DiscountAmount = discount,
-            Customer = "Khách Online",
-            Phone = "-",
+            Customer = Navigator.CurrentCustomer?.Name ?? "Khách Online",
+            Phone = Navigator.CurrentCustomer?.Phone ?? "-",
             Channel = "Online",
             PaymentMethod = "Online",
         });
