@@ -36,13 +36,17 @@ public partial class MovieDetailView : UserControl
 
         using var db = new CineTixDbContext();
         var rooms = db.Rooms.ToDictionary(r => r.Id, r => r.Name);
+        var today = System.DateTime.Today;
         var shows = db.Showtimes
-            .Where(s => s.MovieTitle == movie.Title && s.IsOpen)
-            .OrderBy(s => s.StartMinutes)
+            .Where(s => s.MovieTitle == movie.Title && s.IsOpen && s.Date >= today)
+            .OrderBy(s => s.Date).ThenBy(s => s.StartMinutes)
+            .Take(12)
             .ToList()
             .Select(s => new ShowSlot(
-                $"{s.StartMinutes / 60:00}:{s.StartMinutes % 60:00}",
-                $"{(rooms.TryGetValue(s.RoomId, out var rn) ? rn : "Phòng chiếu")} • {s.Format}"
+                s.StartText,
+                $"{s.Date:dd/MM} • {(rooms.TryGetValue(s.RoomId, out var rn) ? rn : "Phòng chiếu")} • {s.Format}",
+                "",
+                s.Id
             ))
             .ToList();
 
@@ -52,6 +56,10 @@ public partial class MovieDetailView : UserControl
         BtnBack.Click += (_, _) => Navigator.ShowGuest();
         BtnBackBottom.Click += (_, _) => Navigator.ShowGuest();
         BtnBook.Click += (_, _) => Navigator.ShowGuest(new BookingView(movie));
-        ShowtimeList.AddHandler(Button.ClickEvent, (_, _) => Navigator.ShowGuest(new BookingView(movie)));
+        ShowtimeList.AddHandler(Button.ClickEvent, (_, e) =>
+        {
+            var slot = Navigator.DataOf<ShowSlot>(e);
+            Navigator.ShowGuest(new BookingView(movie, slot?.Id));
+        });
     }
 }

@@ -77,7 +77,7 @@
                         <Border Classes="divider"/>
                         <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Khách hàng" Classes="muted"/><TextBlock Grid.Column="1" x:Name="DCustomer"/></Grid>
                         <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Kênh bán" Classes="muted"/><TextBlock Grid.Column="1" x:Name="DChannel"/></Grid>
-                        <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Thanh toán" Classes="muted"/><TextBlock Grid.Column="1" Text="Tiền mặt"/></Grid>
+                        <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Thanh toán" Classes="muted"/><TextBlock Grid.Column="1" x:Name="DPayment" Text="Tiền mặt"/></Grid>
                         <Border Classes="divider"/>
                         <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Tổng tiền" Classes="h4"/><TextBlock Grid.Column="1" x:Name="DTotal" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}"/></Grid>
                         <Grid ColumnDefinitions="*,10,*">

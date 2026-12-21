@@ -42,6 +42,7 @@
                         <Button x:Name="D2" Content="09/12" Classes="tab sm"/>
                     </StackPanel>
                     <TextBlock Text="Suất chiếu" Classes="label" Margin="0,4,0,0"/>
+                    <TextBlock x:Name="NoShowText" Text="Chưa có suất chiếu cho ngày này." Classes="caption" IsVisible="False"/>
                     <ItemsControl x:Name="ShowList">
                         <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
@@ -65,6 +66,9 @@
                         <TextBlock Text="2. Chọn ghế" Classes="h4"/>
                         <TextBlock Grid.Column="1" x:Name="RoomInfo" Classes="muted"/>
                     </Grid>
+                    <Border x:Name="HolidayBanner" Background="#33290F" CornerRadius="8" Padding="10,6" IsVisible="False">
+                        <TextBlock x:Name="HolidayText" Foreground="{DynamicResource WarningBrush}" FontSize="12" FontWeight="SemiBold"/>
+                    </Border>
                     <c:SeatMap x:Name="Seats"/>
                     <Border Classes="divider"/>
                     <ContentControl x:Name="LegendHost" HorizontalAlignment="Center"/>
@@ -111,6 +115,7 @@
                     </UniformGrid>
                     <Border Classes="divider"/>
                     <Grid ColumnDefinitions="*,Auto"><TextBlock x:Name="LTicket" Classes="muted"/><TextBlock Grid.Column="1" x:Name="VTicket" Classes="money"/></Grid>
+                    <Grid ColumnDefinitions="*,Auto" x:Name="HolidayFeeRow" IsVisible="False"><TextBlock x:Name="LHoliday" Foreground="{DynamicResource WarningBrush}" FontSize="12"/><TextBlock Grid.Column="1" x:Name="VHoliday" Classes="money" Foreground="{DynamicResource WarningBrush}"/></Grid>
                     <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Bắp nước" Classes="muted"/><TextBlock Grid.Column="1" x:Name="VFood" Classes="money"/></Grid>
                     <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Giảm giá" Classes="muted"/><TextBlock Grid.Column="1" x:Name="VDisc" Classes="money" Foreground="{DynamicResource SuccessBrush}"/></Grid>
                     <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Tổng cộng" Classes="h4"/><TextBlock Grid.Column="1" x:Name="VTotal" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}"/></Grid>
@@ -122,9 +127,10 @@
                     <Button x:Name="BtnPay" Content="Thanh toán và in vé" Classes="primary lg" HorizontalAlignment="Stretch"/>
                     <Button x:Name="BtnCancel" Content="Hủy đơn" Classes="danger" HorizontalAlignment="Stretch"/>
                     <Border x:Name="SuccessBox" Background="#0F2E27" CornerRadius="8" Padding="12" IsVisible="False">
-                        <StackPanel Spacing="2">
-                            <TextBlock Text="Thanh toán thành công" FontWeight="SemiBold" Foreground="{DynamicResource SuccessBrush}"/>
-                            <TextBlock x:Name="SuccessText" Classes="caption"/>
+                        <StackPanel Spacing="6">
+                            <TextBlock x:Name="SuccessTitle" Text="Thanh toán thành công" FontWeight="SemiBold" Foreground="{DynamicResource SuccessBrush}"/>
+                            <TextBlock x:Name="SuccessText" Classes="caption" TextWrapping="Wrap"/>
+                            <Button x:Name="BtnReprintLast" Content="Xem / In lại vé" Classes="sm" HorizontalAlignment="Left" IsVisible="False"/>
                         </StackPanel>
                     </Border>
                 </StackPanel>

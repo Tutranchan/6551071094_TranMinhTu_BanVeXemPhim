@@ -1,0 +1,93 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Ban_ve_xem_phim.Views.TicketPrintWindow"
+        Title="In vé xem phim - CineTix"
+        Width="440"
+        SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="#0B1020"
+        Foreground="#E6EBF5">
+    <StackPanel Margin="20" Spacing="14">
+        <!-- Tờ vé -->
+        <Border Background="#F8FAFC" CornerRadius="14" Padding="22" BorderBrush="#CBD5E1" BorderThickness="1">
+            <StackPanel Spacing="12">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="2">
+                        <TextBlock Text="CINETIX CINEMA" FontSize="16" FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="VÉ XEM PHIM / MOVIE TICKET" FontSize="11" Foreground="#64748B" FontWeight="SemiBold"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" CornerRadius="6" Padding="10,4" Background="#0F172A" VerticalAlignment="Center">
+                        <TextBlock x:Name="TCode" FontSize="14" FontWeight="Bold" Foreground="#38BDF8"/>
+                    </Border>
+                </Grid>
+
+                <Border Height="1" Background="#CBD5E1"/>
+
+                <StackPanel Spacing="4">
+                    <TextBlock x:Name="TMovie" FontSize="19" FontWeight="Bold" Foreground="#0F172A" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="TShow" FontSize="13" FontWeight="SemiBold" Foreground="#334155"/>
+                </StackPanel>
+
+                <Border Background="#E2E8F0" CornerRadius="8" Padding="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="GHẾ NGỒI" FontSize="10" FontWeight="Bold" Foreground="#64748B"/>
+                            <TextBlock x:Name="TSeats" FontSize="15" FontWeight="Bold" Foreground="#0F172A" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Right" Spacing="2">
+                            <TextBlock Text="SỐ NGƯỜI" FontSize="10" FontWeight="Bold" Foreground="#64748B" HorizontalAlignment="Right"/>
+                            <TextBlock x:Name="TCount" FontSize="15" FontWeight="Bold" Foreground="#0F172A" HorizontalAlignment="Right"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <StackPanel Spacing="6">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="Tiền vé" FontSize="12" Foreground="#475569"/>
+                        <TextBlock Grid.Column="1" x:Name="TTicketAmt" FontSize="12" FontWeight="SemiBold" Foreground="#0F172A"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto" x:Name="HolidayRow" IsVisible="False">
+                        <TextBlock x:Name="THolidayLbl" FontSize="12" Foreground="#B45309"/>
+                        <TextBlock Grid.Column="1" x:Name="THolidayAmt" FontSize="12" FontWeight="SemiBold" Foreground="#B45309"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto" x:Name="FoodRow" IsVisible="False">
+                        <TextBlock Text="Bắp nước &amp; Combo" FontSize="12" Foreground="#475569"/>
+                        <TextBlock Grid.Column="1" x:Name="TFoodAmt" FontSize="12" FontWeight="SemiBold" Foreground="#0F172A"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto" x:Name="DiscRow" IsVisible="False">
+                        <TextBlock Text="Giảm giá" FontSize="12" Foreground="#059669"/>
+                        <TextBlock Grid.Column="1" x:Name="TDiscAmt" FontSize="12" FontWeight="SemiBold" Foreground="#059669"/>
+                    </Grid>
+                    <Border Height="1" Background="#CBD5E1" Margin="0,4"/>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="TỔNG THANH TOÁN" FontSize="14" FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Grid.Column="1" x:Name="TTotal" FontSize="18" FontWeight="Bold" Foreground="#0284C7"/>
+                    </Grid>
+                </StackPanel>
+
+                <Border Height="1" Background="#CBD5E1"/>
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="2">
+                        <TextBlock x:Name="TCustomer" FontSize="12" Foreground="#334155"/>
+                        <TextBlock x:Name="TPay" FontSize="11" Foreground="#64748B"/>
+                        <TextBlock x:Name="TTime" FontSize="11" Foreground="#64748B"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" Width="64" Height="64" Background="#FFFFFF" BorderBrush="#94A3B8" BorderThickness="1" CornerRadius="6" Padding="4">
+                        <UniformGrid x:Name="QrGrid" Rows="7" Columns="7"/>
+                    </Border>
+                </Grid>
+
+                <TextBlock Text="Quét mã tại cổng soát vé • Chúc quý khách xem phim vui vẻ!" FontSize="11" Foreground="#64748B" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <TextBlock x:Name="SaveNote" Classes="caption" Foreground="{DynamicResource SuccessBrush}" TextWrapping="Wrap" IsVisible="False"/>
+
+        <Grid ColumnDefinitions="*,10,*">
+            <Button x:Name="BtnPrint" Content="In vé (Mở bản in)" Classes="primary" HorizontalAlignment="Stretch"/>
+            <Button Grid.Column="2" x:Name="BtnClose" Content="Đóng" HorizontalAlignment="Stretch"/>
+        </Grid>
+    </StackPanel>
+</Window>

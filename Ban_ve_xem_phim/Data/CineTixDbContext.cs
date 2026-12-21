@@ -19,6 +19,7 @@ public class CineTixDbContext : DbContext
     public DbSet<Showtime> Showtimes => Set<Showtime>();
     public DbSet<Showing> Showings => Set<Showing>();
     public DbSet<ActivityLog> ActivityLogs => Set<ActivityLog>();
+    public DbSet<Holiday> Holidays => Set<Holiday>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -31,5 +32,8 @@ public class CineTixDbContext : DbContext
         modelBuilder.Entity<Ticket>().HasIndex(t => t.Code).IsUnique();
         modelBuilder.Entity<Promo>().HasIndex(p => p.Code).IsUnique();
         modelBuilder.Entity<RoomSeat>().HasIndex(s => new { s.RoomId, s.Row, s.Col });
+        modelBuilder.Entity<Ticket>().HasIndex(t => t.ShowtimeId);
+        modelBuilder.Entity<Showtime>().HasIndex(s => s.Date);
+        modelBuilder.Entity<Holiday>().HasIndex(h => h.Date).IsUnique();
     }
 }

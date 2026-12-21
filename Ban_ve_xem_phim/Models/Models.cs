@@ -83,22 +83,66 @@ public class Staff : Badged
     [NotMapped] public string Initial => string.IsNullOrWhiteSpace(Name) ? "?" : Name.Split(' ').Last()[..1];
 }
 
+/// <summary>
+/// Một đơn vé (1 lần thanh toán, có thể gồm nhiều ghế của cùng 1 suất chiếu).
+/// Các ghế trong <see cref="Seats"/> sẽ bị KHÓA cho suất <see cref="ShowtimeId"/>
+/// cho tới khi vé bị hủy (Status = "Đã hủy").
+/// </summary>
 public class Ticket : Badged
 {
     [Key] public int Id { get; set; }
     public string Code { get; set; } = "";
+    public int ShowtimeId { get; set; }
     public string Movie { get; set; } = "";
-    public string Show { get; set; } = "";
-    public string Seats { get; set; } = "";
+    public string Room { get; set; } = "";
+    public DateTime ShowDate { get; set; } = DateTime.Today;
+    public string Show { get; set; } = "";          // "19:30 - Phòng 02"
+    public string Seats { get; set; } = "";         // "D5, D6, J1-2"
+    public string SeatDetail { get; set; } = "";    // "D5 (VIP), J1-2 (Ghế đôi)"
     public string Customer { get; set; } = "";
     public string Phone { get; set; } = "";
-    public string Price { get; set; } = "";
+    public long TicketAmount { get; set; }          // Tiền vé (đã gồm phụ thu ngày lễ)
+    public long HolidaySurcharge { get; set; }      // Phần phụ thu ngày lễ (để báo cáo)
+    public string HolidayName { get; set; } = "";
+    public long FoodAmount { get; set; }
+    public long DiscountAmount { get; set; }
+    public long TotalAmount { get; set; }
+    public int SeatCount { get; set; }              // Số người (ghế đôi = 2)
     public string Channel { get; set; } = "";
     public string Status { get; set; } = "";
     public string PaymentMethod { get; set; } = "Tiền mặt";
+    public string Cashier { get; set; } = "";
     public DateTime CreatedAt { get; set; } = DateTime.Now;
 
     [NotMapped] public override string BadgeText => Status;
+    [NotMapped] public string Price => Navigator.Money(TotalAmount);
+    [NotMapped] public string ShowFull => $"{Show} - {ShowDate:dd/MM/yyyy}";
+    /// <summary>Vé còn hiệu lực => ghế đang bị khóa.</summary>
+    [NotMapped] public bool HoldsSeats => Status != TicketStatus.Cancelled;
+    [NotMapped] public IEnumerable<string> SeatLabels =>
+        Seats.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+}
+
+public static class TicketStatus
+{
+    public const string Paid = "Đã thanh toán";
+    public const string Pending = "Chờ thanh toán";
+    public const string Used = "Đã sử dụng";
+    public const string Cancelled = "Đã hủy";
+}
+
+/// <summary>Ngày lễ: suất chiếu rơi vào ngày này được cộng thêm SurchargePercent % giá vé.</summary>
+public class Holiday
+{
+    [Key] public int Id { get; set; }
+    public DateTime Date { get; set; }
+    public string Name { get; set; } = "";
+    public int SurchargePercent { get; set; } = 20;
+
+    [NotMapped] public string DateText => Date.ToString("dd/MM/yyyy");
+    [NotMapped] public string DayOfWeekText => Date.ToString("dddd", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"));
+    [NotMapped] public string SurchargeText => $"+{SurchargePercent}%";
+    [NotMapped] public bool IsPast => Date.Date < DateTime.Today;
 }
 
 public class Customer : Badged
@@ -159,14 +203,21 @@ public class Showtime
     public int RoomId { get; set; }
     public int MovieId { get; set; }
     public string MovieTitle { get; set; } = "";
-    public string Date { get; set; } = "07/12/2026";
+    public DateTime Date { get; set; } = DateTime.Today;
     public int StartMinutes { get; set; }
     public int EndMinutes { get; set; }
     public int CleanMinutes { get; set; } = 15;
     public string Format { get; set; } = "2D phụ đề";
+    // Giá theo loại ghế (giá ngày thường, chưa gồm phụ thu lễ)
     public long NormalPrice { get; set; } = 90_000;
     public long VipPrice { get; set; } = 110_000;
+    public long CouplePrice { get; set; } = 200_000;   // giá cho 1 ghế đôi (2 người)
     public bool IsOpen { get; set; } = true;
+
+    [NotMapped] public DateTime StartAt => Date.Date.AddMinutes(StartMinutes);
+    [NotMapped] public string StartText => $"{StartMinutes / 60 % 24:00}:{StartMinutes % 60:00}";
+    [NotMapped] public string EndText => $"{EndMinutes / 60 % 24:00}:{EndMinutes % 60:00}";
+    [NotMapped] public bool HasStarted => StartAt <= DateTime.Now;
 }
 
 public class Showing : Badged
@@ -199,7 +250,8 @@ public record StatItem(string Title, string Value, string Delta, bool Up) { publ
 public record Promotion(string Name, string Text, string Valid, string Gradient);
 public record FaqStep(string No, string Text);
 public record HistoryItem(string Movie, string Date, string Price);
-public record ShowSlot(string Time, string Room, string Extra = "");
+public record ShowSlot(string Time, string Room, string Extra = "", int Id = 0);
+public record PriceLine(string Label, string Value);
 
 public enum SeatType { Normal, Vip, Couple, Sold, Maintenance, Aisle }
 

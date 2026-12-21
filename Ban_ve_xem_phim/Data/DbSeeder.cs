@@ -24,7 +24,11 @@ public static class DbSeeder
             }
             else
             {
+                // Kiểm tra schema mới nhất (cột/bảng mới). Nếu DB cũ thiếu => ném lỗi => tạo lại DB.
                 _ = db.Movies.Select(m => new { m.Poster, m.Synopsis, m.Director, m.Cast }).FirstOrDefault();
+                _ = db.Holidays.Any();
+                _ = db.Tickets.Select(t => new { t.ShowtimeId, t.TotalAmount, t.SeatCount, t.ShowDate }).FirstOrDefault();
+                _ = db.Showtimes.Select(s => new { s.Date, s.CouplePrice }).FirstOrDefault();
             }
         }
         catch
@@ -69,97 +73,82 @@ public static class DbSeeder
             db.SaveChanges();
         }
 
-        if (!db.Rooms.Any())
+
+        SeedRooms(db);
+        SeedHolidays(db);
+        SeedPeopleAndPromos(db);
+        // Luôn đảm bảo có lịch chiếu cho 14 ngày trước (lịch sử doanh thu) và 6 ngày tới.
+        EnsureShowtimes(db, DateTime.Today.AddDays(-14), DateTime.Today.AddDays(6));
+        SeedActivity(db);
+    }
+
+    // ===================== PHÒNG CHIẾU =====================
+    private static void SeedRooms(CineTixDbContext db)
+    {
+        if (db.Rooms.Any()) return;
+        var rooms = new List<Room>
         {
-            var rooms = new List<Room>
-            {
-                new() { Name = "Phòng 01", Type = "2D", Seats = 100, Status = "Mở" },
-                new() { Name = "Phòng 02", Type = "IMAX", Seats = 120, Status = "Mở" },
-                new() { Name = "Phòng 03", Type = "3D", Seats = 90, Status = "Bảo trì" },
-                new() { Name = "Phòng 04", Type = "2D", Seats = 80, Status = "Mở" },
-                new() { Name = "Phòng 05", Type = "4DX", Seats = 60, Status = "Tắt" },
-            };
-            db.Rooms.AddRange(rooms);
-            db.SaveChanges();
+            new() { Name = "Phòng 01", Type = "2D", Seats = 100, Status = "Mở" },
+            new() { Name = "Phòng 02", Type = "IMAX", Seats = 120, Status = "Mở" },
+            new() { Name = "Phòng 03", Type = "3D", Seats = 90, Status = "Bảo trì" },
+            new() { Name = "Phòng 04", Type = "2D", Seats = 80, Status = "Mở" },
+            new() { Name = "Phòng 05", Type = "4DX", Seats = 60, Status = "Tắt" },
+        };
+        db.Rooms.AddRange(rooms);
+        db.SaveChanges();
 
-            foreach (var room in rooms)
-            {
-                var layout = SeatLayoutFactory.Create(soldSeed: 100 + room.Id);
-                foreach (var row in layout)
-                {
-                    foreach (var s in row)
-                    {
-                        var type = s.Type == SeatType.Sold ? SeatType.Normal : s.Type;
-                        db.RoomSeats.Add(new RoomSeat
-                        {
-                            RoomId = room.Id,
-                            Row = s.Row,
-                            Col = s.Col,
-                            Label = s.Label,
-                            Type = type,
-                        });
-                    }
-                }
-            }
-            db.SaveChanges();
-        }
-
-        var dbRooms = db.Rooms.OrderBy(r => r.Id).ToList();
-        if (dbRooms.Count > 0)
+        foreach (var room in rooms)
         {
-            var movies = db.Movies.ToDictionary(m => m.Title, m => m.Id);
-            int Mid(string title) => movies.TryGetValue(title, out var id) ? id : movies.Values.First();
-
-            var slots = new (int RoomIdx, string Movie, int Start, int End)[]
+            var layout = SeatLayoutFactory.Create(soldSeed: 100 + room.Id);
+            foreach (var s in layout.SelectMany(r => r))
             {
-                (0, "Top Gun: Maverick", M(10, 0), M(12, 10)),
-                (0, "Deadpool & Wolverine", M(13, 0), M(15, 10)),
-                (0, "Dune: Part Two", M(16, 0), M(18, 46)),
-                (0, "Alien: Romulus", M(19, 30), M(21, 30)),
-                (1, "Dune: Part Two", M(10, 30), M(13, 16)),
-                (1, "Dune: Part Two", M(14, 0), M(16, 46)),
-                (1, "Deadpool & Wolverine", M(17, 30), M(19, 40)),
-                (1, "Dune: Part Two", M(20, 30), M(23, 16)),
-                (2, "Inside Out 2", M(11, 0), M(12, 36)),
-                (2, "Inside Out 2", M(14, 0), M(15, 36)),
-                (2, "Oppenheimer", M(18, 0), M(21, 0)),
-                (3, "Top Gun: Maverick", M(12, 0), M(14, 10)),
-                (3, "Ford v Ferrari", M(15, 0), M(17, 32)),
-                (3, "Top Gun: Maverick", M(19, 0), M(21, 10)),
-                (4, "Inside Out 2", M(13, 0), M(14, 36)),
-                (4, "Inside Out 2", M(16, 0), M(17, 36)),
-                (0, "Avatar: Fire and Ash", M(9, 0), M(12, 15)),
-                (1, "Zootopia 2", M(15, 0), M(16, 48)),
-                (2, "Superman", M(16, 0), M(18, 10)),
-                (3, "Jurassic World Rebirth", M(21, 30), M(23, 44)),
-                (4, "Mission: Impossible – The Final Reckoning", M(18, 30), M(21, 19)),
-                (0, "The Fantastic Four: First Steps", M(22, 0), M(24, 12)),
-                (1, "Gladiator II", M(18, 0), M(20, 28)),
-                (2, "Moana 2", M(9, 15), M(10, 55)),
-            };
-
-            var existingShowMovies = db.Showtimes.Select(s => s.MovieTitle).ToHashSet();
-            bool addedShowtimes = false;
-            foreach (var s in slots)
-            {
-                if (s.RoomIdx >= dbRooms.Count) continue;
-                if (existingShowMovies.Contains(s.Movie) && db.Showtimes.Any()) continue;
-                db.Showtimes.Add(new Showtime
+                db.RoomSeats.Add(new RoomSeat
                 {
-                    RoomId = dbRooms[s.RoomIdx].Id,
-                    MovieId = Mid(s.Movie),
-                    MovieTitle = s.Movie,
-                    Date = "07/12/2026",
-                    StartMinutes = s.Start,
-                    EndMinutes = s.End,
-                    CleanMinutes = 15,
-                    Format = dbRooms[s.RoomIdx].Type == "IMAX" ? "IMAX" : "2D phụ đề",
+                    RoomId = room.Id, Row = s.Row, Col = s.Col, Label = s.Label,
+                    Type = s.Type == SeatType.Sold ? SeatType.Normal : s.Type,
                 });
-                addedShowtimes = true;
             }
-            if (addedShowtimes) db.SaveChanges();
+            room.Seats = Services.SeatService.Capacity(layout.SelectMany(r => r).Select(x =>
+                new Seat { Label = x.Label, Type = x.Type == SeatType.Sold ? SeatType.Normal : x.Type }));
+        }
+        db.SaveChanges();
+    }
+
+    // ===================== NGÀY LỄ =====================
+    private static void SeedHolidays(CineTixDbContext db)
+    {
+        if (db.Holidays.Any()) return;
+        var list = new Dictionary<DateTime, Holiday>();
+        void Add(int y, int m, int d, string name, int percent)
+        {
+            var date = new DateTime(y, m, d);
+            list.TryAdd(date, new Holiday { Date = date, Name = name, SurchargePercent = percent });
         }
 
+        // Ngày lễ dương lịch cố định cho năm nay và năm sau
+        foreach (var y in new[] { DateTime.Today.Year, DateTime.Today.Year + 1 })
+        {
+            Add(y, 1, 1, "Tết Dương lịch", 20);
+            Add(y, 2, 14, "Lễ Tình nhân", 10);
+            Add(y, 4, 30, "Giải phóng miền Nam", 20);
+            Add(y, 5, 1, "Quốc tế Lao động", 20);
+            Add(y, 9, 2, "Quốc khánh", 20);
+            Add(y, 12, 24, "Đêm Giáng sinh", 15);
+            Add(y, 12, 25, "Lễ Giáng sinh", 15);
+            Add(y, 12, 31, "Đêm Giao thừa", 15);
+        }
+        // Ngày lễ âm lịch (đã quy đổi sang dương lịch)
+        for (int d = 16; d <= 20; d++) Add(2026, 2, d, "Tết Nguyên Đán 2026", 30);
+        Add(2026, 4, 26, "Giỗ Tổ Hùng Vương", 20);
+        for (int d = 5; d <= 9; d++) Add(2027, 2, d, "Tết Nguyên Đán 2027", 30);
+
+        db.Holidays.AddRange(list.Values.OrderBy(h => h.Date));
+        db.SaveChanges();
+    }
+
+    // ===================== NHÂN VIÊN / KHÁCH / KHUYẾN MÃI =====================
+    private static void SeedPeopleAndPromos(CineTixDbContext db)
+    {
         if (!db.Staffs.Any())
         {
             db.Staffs.AddRange(
@@ -186,19 +175,6 @@ public static class DbSeeder
             db.SaveChanges();
         }
 
-        if (!db.Tickets.Any())
-        {
-            db.Tickets.AddRange(
-                new Ticket { Code = "V0234", Movie = "Dune: Part Two", Show = "19:30 - P02", Seats = "D6, D7", Customer = "Nguyễn Thị Mai", Phone = "0912 345 678", Price = "180.000đ", Channel = "Quầy", Status = "Đã thanh toán" },
-                new Ticket { Code = "V0233", Movie = "Deadpool & Wolverine", Show = "20:00 - P01", Seats = "B3", Customer = "Lê Quang Huy", Phone = "0933 222 111", Price = "90.000đ", Channel = "Online", Status = "Đã sử dụng" },
-                new Ticket { Code = "V0232", Movie = "Dune: Part Two", Show = "19:30 - P02", Seats = "C5", Customer = "Khách lẻ", Phone = "-", Price = "90.000đ", Channel = "Quầy", Status = "Chờ thanh toán" },
-                new Ticket { Code = "V0231", Movie = "Top Gun: Maverick", Show = "20:15 - P04", Seats = "F8", Customer = "Trần Minh", Phone = "0977 888 999", Price = "80.000đ", Channel = "Online", Status = "Đã hủy" },
-                new Ticket { Code = "V0230", Movie = "Alien: Romulus", Show = "21:00 - P03", Seats = "G1, G2", Customer = "Hoàng Anh", Phone = "0988 111 222", Price = "170.000đ", Channel = "Online", Status = "Đã thanh toán" },
-                new Ticket { Code = "V0229", Movie = "Inside Out 2", Show = "20:00 - P01", Seats = "E4", Customer = "Phạm Thảo", Phone = "0909 555 666", Price = "90.000đ", Channel = "Quầy", Status = "Đã thanh toán" }
-            );
-            db.SaveChanges();
-        }
-
         if (!db.Promos.Any())
         {
             db.Promos.AddRange(
@@ -211,29 +187,158 @@ public static class DbSeeder
             );
             db.SaveChanges();
         }
+    }
 
-        if (!db.Showings.Any())
+    private static void SeedActivity(CineTixDbContext db)
+    {
+        if (db.ActivityLogs.Any()) return;
+        db.ActivityLogs.AddRange(
+            new ActivityLog { Text = "Thu ngân Lan bán 2 vé Dune: Part Two", When = "2 phút trước" },
+            new ActivityLog { Text = "Admin thêm ngày lễ Giáng sinh (+15%)", When = "1 giờ trước" },
+            new ActivityLog { Text = "Phòng 03 bảo trì ghế D5", When = "Hôm qua" }
+        );
+        db.SaveChanges();
+    }
+
+    // ===================== SUẤT CHIẾU + VÉ MẪU =====================
+
+    /// <summary>Lịch chiếu mẫu mỗi ngày: (chỉ số phòng, tên phim, giờ bắt đầu).</summary>
+    private static readonly (int RoomIdx, string Movie, int Start)[] DailyTemplate =
+    {
+        (0, "Avatar: Fire and Ash", M(9, 0)),
+        (0, "Deadpool & Wolverine", M(12, 45)),
+        (0, "Zootopia 2", M(15, 15)),
+        (0, "Alien: Romulus", M(17, 45)),
+        (0, "Superman", M(20, 15)),
+        (1, "Dune: Part Two", M(9, 30)),
+        (1, "Mission: Impossible – The Final Reckoning", M(12, 45)),
+        (1, "Avatar: Fire and Ash", M(16, 0)),
+        (1, "Dune: Part Two", M(19, 45)),
+        (3, "Inside Out 2", M(9, 0)),
+        (3, "Moana 2", M(11, 0)),
+        (3, "The Fantastic Four: First Steps", M(13, 15)),
+        (3, "Jurassic World Rebirth", M(16, 0)),
+        (3, "Gladiator II", M(19, 0)),
+        (3, "Deadpool & Wolverine", M(21, 45)),
+    };
+
+    /// <summary>Bảng giá mặc định theo loại phòng: (ghế thường, VIP, ghế đôi).</summary>
+    public static (long Normal, long Vip, long Couple) DefaultPrices(string roomType) => roomType switch
+    {
+        "IMAX" => (120_000, 150_000, 300_000),
+        "3D" => (100_000, 125_000, 220_000),
+        "4DX" => (150_000, 180_000, 340_000),
+        _ => (90_000, 110_000, 200_000),
+    };
+
+    private static void EnsureShowtimes(CineTixDbContext db, DateTime from, DateTime to)
+    {
+        var rooms = db.Rooms.OrderBy(r => r.Id).ToList();
+        if (rooms.Count == 0) return;
+        var movies = db.Movies.ToList();
+        var holidays = db.Holidays.ToList();
+        var customers = db.Customers.ToList();
+        var layouts = rooms.ToDictionary(r => r.Id, r => Services.SeatService.LoadRoomLayout(db, r.Id));
+        var existingDays = db.Showtimes.Select(s => s.Date).Distinct().ToList().Select(d => d.Date).ToHashSet();
+        int nextTicket = (db.Tickets.Max(t => (int?)t.Id) ?? 0) + 1;
+
+        for (var day = from.Date; day <= to.Date; day = day.AddDays(1))
         {
-            db.Showings.AddRange(
-                new Showing { Movie = "Dune: Part Two", Age = "T13", Room = "P02", Time = "19:30", Sold = "42/120", Status = "Sắp chiếu" },
-                new Showing { Movie = "Deadpool & Wolverine", Age = "T18", Room = "P01", Time = "20:00", Sold = "88/100", Status = "Sắp chiếu" },
-                new Showing { Movie = "Top Gun: Maverick", Age = "T13", Room = "P04", Time = "20:15", Sold = "15/80", Status = "Đang mở bán" },
-                new Showing { Movie = "Alien: Romulus", Age = "T18", Room = "P03", Time = "21:00", Sold = "60/90", Status = "Đang mở bán" },
-                new Showing { Movie = "Inside Out 2", Age = "P", Room = "P05", Time = "21:30", Sold = "5/60", Status = "Đang mở bán" }
-            );
+            if (existingDays.Contains(day)) continue;
+
+            var created = new List<Showtime>();
+            foreach (var (roomIdx, title, start) in DailyTemplate)
+            {
+                if (roomIdx >= rooms.Count) continue;
+                var movie = movies.FirstOrDefault(m => m.Title == title);
+                if (movie == null) continue;
+                var room = rooms[roomIdx];
+                var (n, v, c) = DefaultPrices(room.Type);
+                created.Add(new Showtime
+                {
+                    RoomId = room.Id, MovieId = movie.Id, MovieTitle = movie.Title, Date = day,
+                    StartMinutes = start, EndMinutes = start + movie.Duration, CleanMinutes = 15,
+                    Format = room.Type == "IMAX" ? "IMAX phụ đề" : "2D phụ đề",
+                    NormalPrice = n, VipPrice = v, CouplePrice = c,
+                });
+            }
+            db.Showtimes.AddRange(created);
+            db.SaveChanges(); // để có Id suất chiếu
+
+            var rnd = new Random(day.Year * 1000 + day.DayOfYear);
+            var holiday = Services.PricingService.FindHoliday(holidays, day);
+            foreach (var st in created)
+            {
+                var room = rooms.First(r => r.Id == st.RoomId);
+                db.Tickets.AddRange(FakeTickets(st, room, layouts[st.RoomId], holiday, customers, rnd, ref nextTicket));
+            }
             db.SaveChanges();
         }
+    }
 
-        if (!db.ActivityLogs.Any())
+    /// <summary>Sinh vé mẫu cho một suất chiếu (để có dữ liệu ghế đã bán và doanh thu).</summary>
+    private static List<Ticket> FakeTickets(Showtime st, Room room, List<List<Seat>> layout, Holiday? holiday,
+        List<Customer> customers, Random rnd, ref int next)
+    {
+        var result = new List<Ticket>();
+        bool past = st.StartAt < DateTime.Now;
+        double daysAhead = Math.Max(0, (st.Date - DateTime.Today).TotalDays);
+        double fill = past ? 0.2 + rnd.NextDouble() * 0.4 : 0.03 + rnd.NextDouble() * Math.Max(0.05, 0.3 - daysAhead * 0.04);
+        if (holiday != null) fill = Math.Min(0.85, fill + 0.15);
+
+        int capacity = Services.SeatService.Capacity(layout.SelectMany(r => r));
+        int target = (int)(capacity * fill);
+        var taken = new HashSet<string>();
+        int people = 0, guard = 0;
+
+        while (people < target && guard++ < 400)
         {
-            db.ActivityLogs.AddRange(
-                new ActivityLog { Text = "Thu ngân Lan bán 2 vé Dune: Part Two", When = "2 phút trước" },
-                new ActivityLog { Text = "Khách Minh hủy vé V0231", When = "10 phút trước" },
-                new ActivityLog { Text = "Admin thêm phim Alien: Romulus", When = "1 giờ trước" },
-                new ActivityLog { Text = "Khuyến mãi TET26 sắp hết hạn", When = "2 giờ trước" },
-                new ActivityLog { Text = "Phòng 03 bảo trì ghế D5", When = "Hôm qua" }
-            );
-            db.SaveChanges();
+            var row = layout[rnd.Next(layout.Count)];
+            bool coupleRow = row[0].Label.Contains('-');
+            int size = coupleRow ? 1 : rnd.Next(1, 5);
+            var seats = row.Skip(rnd.Next(row.Count)).Take(size)
+                .Where(s => s.Selectable && !taken.Contains(s.Label)).ToList();
+            if (seats.Count == 0) continue;
+
+            string status = rnd.NextDouble() < 0.05 ? TicketStatus.Cancelled : past ? TicketStatus.Used : TicketStatus.Paid;
+            var q = Services.PricingService.Quote(st, seats, holiday);
+            if (status != TicketStatus.Cancelled)
+            {
+                foreach (var s in seats) taken.Add(s.Label);
+                people += q.People;
+            }
+
+            long food = rnd.Next(3) * 79_000 + rnd.Next(2) * 15_000;
+            bool online = rnd.NextDouble() < 0.5;
+            var cust = customers.Count > 0 && rnd.NextDouble() < 0.3 ? customers[rnd.Next(customers.Count)] : null;
+            var createdAt = st.StartAt.AddMinutes(-rnd.Next(10, 60 * 48));
+            if (createdAt > DateTime.Now) createdAt = DateTime.Now.AddMinutes(-rnd.Next(5, 300));
+
+            result.Add(new Ticket
+            {
+                Code = $"V{next++:00000}",
+                ShowtimeId = st.Id,
+                Movie = st.MovieTitle,
+                Room = room.Name,
+                ShowDate = st.Date,
+                Show = $"{st.StartText} - {room.Name}",
+                Seats = string.Join(", ", seats.Select(s => s.Label)),
+                SeatDetail = string.Join(", ", seats.Select(s => $"{s.Label} ({Services.PricingService.TypeName(s.Type)})")),
+                SeatCount = q.People,
+                Customer = cust?.Name ?? (online ? "Khách Online" : "Khách lẻ"),
+                Phone = cust?.Phone ?? "-",
+                TicketAmount = q.TicketAmount,
+                HolidaySurcharge = q.HolidaySurcharge,
+                HolidayName = holiday?.Name ?? "",
+                FoodAmount = food,
+                TotalAmount = q.TicketAmount + food,
+                Channel = online ? "Online" : "Quầy",
+                PaymentMethod = online ? "Online" : (rnd.Next(3) switch { 0 => "Tiền mặt", 1 => "Thẻ", _ => "QR" }),
+                Status = status,
+                Cashier = online ? "" : "Trần Thị Lan",
+                CreatedAt = createdAt,
+            });
         }
+        return result;
     }
 }

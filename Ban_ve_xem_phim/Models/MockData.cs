@@ -40,12 +40,12 @@ public static class MockData
 
     public static readonly List<Ticket> Tickets = new()
     {
-        new() { Code = "V0234", Movie = "Hành Tinh Bóng Tối", Show = "19:30 - P02", Seats = "D6, D7", Customer = "Nguyễn Thị Mai", Phone = "0912 345 678", Price = "180.000đ", Channel = "Quầy", Status = "Đã thanh toán" },
-        new() { Code = "V0233", Movie = "Đại Chiến Vũ Trụ", Show = "20:00 - P01", Seats = "B3", Customer = "Lê Quang Huy", Phone = "0933 222 111", Price = "90.000đ", Channel = "Online", Status = "Đã sử dụng" },
-        new() { Code = "V0232", Movie = "Hành Tinh Bóng Tối", Show = "19:30 - P02", Seats = "C5", Customer = "Khách lẻ", Phone = "-", Price = "90.000đ", Channel = "Quầy", Status = "Chờ thanh toán" },
-        new() { Code = "V0231", Movie = "Mùa Hè Cuối Cùng", Show = "20:15 - P04", Seats = "F8", Customer = "Trần Minh", Phone = "0977 888 999", Price = "80.000đ", Channel = "Online", Status = "Đã hủy" },
-        new() { Code = "V0230", Movie = "Truy Lùng Bóng Ma", Show = "21:00 - P03", Seats = "G1, G2", Customer = "Hoàng Anh", Phone = "0988 111 222", Price = "170.000đ", Channel = "Online", Status = "Đã thanh toán" },
-        new() { Code = "V0229", Movie = "Đại Chiến Vũ Trụ", Show = "20:00 - P01", Seats = "E4", Customer = "Phạm Thảo", Phone = "0909 555 666", Price = "90.000đ", Channel = "Quầy", Status = "Đã thanh toán" },
+        new() { Code = "V0234", Movie = "Hành Tinh Bóng Tối", Show = "19:30 - P02", Seats = "D6, D7", Customer = "Nguyễn Thị Mai", Phone = "0912 345 678", TotalAmount = 180_000, Channel = "Quầy", Status = "Đã thanh toán" },
+        new() { Code = "V0233", Movie = "Đại Chiến Vũ Trụ", Show = "20:00 - P01", Seats = "B3", Customer = "Lê Quang Huy", Phone = "0933 222 111", TotalAmount = 90_000, Channel = "Online", Status = "Đã sử dụng" },
+        new() { Code = "V0232", Movie = "Hành Tinh Bóng Tối", Show = "19:30 - P02", Seats = "C5", Customer = "Khách lẻ", Phone = "-", TotalAmount = 90_000, Channel = "Quầy", Status = "Chờ thanh toán" },
+        new() { Code = "V0231", Movie = "Mùa Hè Cuối Cùng", Show = "20:15 - P04", Seats = "F8", Customer = "Trần Minh", Phone = "0977 888 999", TotalAmount = 80_000, Channel = "Online", Status = "Đã hủy" },
+        new() { Code = "V0230", Movie = "Truy Lùng Bóng Ma", Show = "21:00 - P03", Seats = "G1, G2", Customer = "Hoàng Anh", Phone = "0988 111 222", TotalAmount = 170_000, Channel = "Online", Status = "Đã thanh toán" },
+        new() { Code = "V0229", Movie = "Đại Chiến Vũ Trụ", Show = "20:00 - P01", Seats = "E4", Customer = "Phạm Thảo", Phone = "0909 555 666", TotalAmount = 90_000, Channel = "Quầy", Status = "Đã thanh toán" },
     };
 
     public static readonly List<Customer> Customers = new()

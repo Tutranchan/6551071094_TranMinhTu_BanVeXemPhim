@@ -36,28 +36,32 @@ Toàn bộ dữ liệu được lưu trong cơ sở dữ liệu **SQLite** (`cin
 ### 2. Giao diện khách hàng
 - [x] Trang chủ: banner phim nổi bật, dải phim "đang thịnh hành" tự cuộn, bộ lọc *Đang chiếu / Sắp chiếu*
 - [x] Mua vé nhanh (chọn phim – rạp – ngày – suất)
-- [x] Xem chi tiết phim (poster, thể loại, thời lượng, độ tuổi, đạo diễn, diễn viên, nội dung)
+- [x] Xem chi tiết phim (poster, thể loại, thời lượng, độ tuổi, đạo diễn, diễn viên, nội dung, chọn suất trực tiếp)
 - [x] Trang khuyến mãi và cửa sổ chi tiết khuyến mãi
-- [x] Đặt vé: chọn ghế trên sơ đồ (ghế thường / VIP / ghế đôi), nhập mã giảm giá, tính tổng tiền → lưu vé vào CSDL
+- [x] Đặt vé: chọn ngày & suất chiếu, chọn ghế trên sơ đồ (ghế đã bán tự động bị khóa), tính giá theo loại ghế & phụ thu ngày lễ, nhập mã giảm giá → lưu vé vào CSDL & in vé
 
 ### 3. Nhân viên thu ngân
-- [x] Bán vé tại quầy (POS): chọn phim, suất, ghế, phương thức thanh toán → xuất vé
+- [x] Bán vé tại quầy (POS): chọn phim, ngày, suất chiếu thực tế từ CSDL, sơ đồ ghế theo phòng (khóa ghế đã bán), tính tiền theo loại ghế + ngày lễ, chọn phương thức thanh toán → xuất & in vé (`TicketPrintWindow`)
 - [x] Xem lịch suất chiếu
-- [x] Tra cứu, lọc và hoàn / hủy vé
+- [x] Tra cứu, lọc, in lại vé và hoàn / hủy vé (tự động mở khóa ghế sau khi hủy)
 - [x] Xem danh sách khách hàng, hạng thành viên, điểm tích lũy
 
 ### 4. Quản trị viên
-- [x] **Dashboard:** thống kê nhanh, biểu đồ doanh thu 7 ngày, phim bán chạy, suất chiếu sắp tới, hoạt động gần đây
+- [x] **Dashboard:** thống kê doanh thu hôm nay, vé đã bán, tỷ lệ lấp đầy, biểu đồ doanh thu 7 ngày/tháng, phim bán chạy, suất chiếu sắp tới tính trực tiếp từ SQLite
 - [x] **Quản lý phim:** thêm / xóa phim, tìm kiếm, lọc theo trạng thái
-- [x] **Suất chiếu:** lịch dạng timeline theo phòng, thêm suất chiếu mới
+- [x] **Suất chiếu & Ngày lễ:** lịch dạng timeline theo ngày & phòng, thiết lập giá vé Thường / VIP / Ghế đôi, sao chép lịch sang ngày mai, quản lý danh sách ngày lễ & % phụ thu
 - [x] **Phòng chiếu & ghế:** công cụ vẽ sơ đồ ghế (thường, VIP, ghế đôi, lối đi, bảo trì), lưu sơ đồ
 - [x] **Quản lý vé, khách hàng, khuyến mãi** (tạo mã khuyến mãi mới)
 - [x] **Nhân viên:** tạo tài khoản nhân viên, khóa / mở khóa tài khoản
-- [x] **Báo cáo:** doanh thu, vé bán, bắp nước theo kỳ
+- [x] **Báo cáo doanh thu:** lọc theo kỳ (Hôm nay / 7 ngày / 30 ngày / Tất cả) & theo phòng, tách phụ thu ngày lễ, bắp nước, kênh bán, top phim, xếp hạng thu ngân, xuất file `.csv`
 - [x] **Tài khoản:** thông tin cá nhân, đổi mật khẩu
 - [x] Ghi nhật ký hoạt động (ActivityLog) cho các thao tác quan trọng
 
-### 5. Lưu trữ dữ liệu
+### 5. Nghiệp vụ cốt lõi & Lưu trữ dữ liệu
+- [x] **Khóa ghế đã bán:** ghế thuộc các vé chưa hủy của suất chiếu bị khóa trên sơ đồ và kiểm tra lại trong transaction khi thanh toán để tránh bán trùng
+- [x] **Giá theo loại ghế:** hỗ trợ cấu hình giá riêng cho ghế Thường, VIP và Ghế đôi (tính 2 người) theo từng suất/loại phòng
+- [x] **Phụ thu ngày lễ:** tự động cộng % phụ thu nếu ngày chiếu nằm trong bảng `Holidays` (có sẵn Tết Dương lịch, Tết Nguyên Đán, 30/4, 1/5, 2/9, Giáng sinh… và cho phép Admin thêm/xóa)
+- [x] **In vé:** xem trước tờ vé (kèm mã QR & chi tiết phụ thu) và xuất bản in HTML
 - [x] SQLite + EF Core (`EnsureCreated` + seed dữ liệu mẫu ở lần chạy đầu)
 - [x] File CSDL `cinetix.db` nằm cùng thư mục với file `.exe`
 
@@ -93,7 +97,8 @@ Ban_ve_xem_phim/
     ├── Data/
     │   ├── CineTixDbContext.cs   # DbContext EF Core (SQLite)
     │   └── DbSeeder.cs           # Dữ liệu mẫu
-    ├── Models/                   # Các entity: Movie, Ticket, Staff, Customer, Room, Showtime...
+    ├── Models/                   # Các entity: Movie, Ticket, Holiday, Showtime, Room...
+    ├── Services/                 # Nghiệp vụ: PricingService, SeatService, TicketService
     ├── Styles/AppStyles.axaml    # Theme / style dùng chung
     └── Views/                    # Các màn hình (Login, Home, Booking, POS, Movies, Rooms...)
 ```

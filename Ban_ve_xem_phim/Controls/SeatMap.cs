@@ -20,6 +20,7 @@ public class SeatMap : UserControl
 
     public bool EditMode { get; set; }
     public SeatType Tool { get; set; } = SeatType.Normal;
+    public Func<Seat, string>? TipFormatter { get; set; }
     public event Action? Changed;
 
     public IEnumerable<Seat> SelectedSeats => _layout.SelectMany(r => r).Where(s => s.Selected);
@@ -80,7 +81,8 @@ public class SeatMap : UserControl
                 var cell = new Border
                 {
                     Width = seat.Label.Contains('-') ? 66 : 30, Height = 28, CornerRadius = new CornerRadius(6),
-                    BorderThickness = new Thickness(1), Cursor = new Cursor(StandardCursorType.Hand),
+                    BorderThickness = new Thickness(1),
+                    Cursor = new Cursor(EditMode || seat.Selectable ? StandardCursorType.Hand : StandardCursorType.Arrow),
                     Child = new TextBlock
                     {
                         FontSize = 10, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
@@ -89,7 +91,7 @@ public class SeatMap : UserControl
                 };
                 if (!seat.Label.Contains('-') && seat.Col == _layout[0].Count / 2)
                     cell.Margin = new Thickness(0, 0, 14, 0);
-                ToolTip.SetTip(cell, seat.Label);
+                ToolTip.SetTip(cell, TipFormatter?.Invoke(seat) ?? seat.Label);
                 cell.PointerPressed += (_, e) => { _painting = true; Click(seat); e.Handled = true; };
                 cell.PointerEntered += (_, _) => { if (_painting && EditMode) Click(seat); };
                 _cells[seat] = cell;

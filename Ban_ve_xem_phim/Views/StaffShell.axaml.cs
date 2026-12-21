@@ -22,7 +22,7 @@ public partial class StaffShell : UserControl
         _role = role;
         RoleLabel.Text = role == Role.Admin ? "QUẢN TRỊ" : "NHÂN VIÊN";
         RoleName.Text = role == Role.Admin ? "Quản trị viên" : "Thu ngân";
-        DateText.Text = new DateTime(2026, 12, 7).ToString("dddd, dd/MM/yyyy", CultureInfo.GetCultureInfo("vi-VN"));
+        DateText.Text = DateTime.Today.ToString("dddd, dd/MM/yyyy", CultureInfo.GetCultureInfo("vi-VN"));
         BtnLogout.Click += (_, _) => Navigator.ShowLogin();
 
         if (role == Role.Admin)
